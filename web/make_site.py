@@ -20,7 +20,7 @@ the firmware, the demos.
   sh web/app/build.sh        (and the firmware for the browser)
   python3 web/make_site.py build/roboseq.fwsc VERSION OUT_DIR
 
-The package must be RoboSeq's (its identity FM-1_965) with its update loader in it (which the installer talks to).
+The package must be RoboSeq's (its identity FM-1_976) with its update loader in it (which the installer talks to).
 The audio is encoded by ffmpeg, or afconvert on a Mac. After Star Distroyer's and VaveHero's web/make_site.py, after
 SLOOP's (Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments; isod89).
 """
@@ -117,8 +117,8 @@ def main(pkg, version, out):
     pkg, out = Path(pkg), Path(out)
     raw = pkg.read_bytes()
     product = product_of(raw)
-    if product != "FM-1_965":
-        raise SystemExit(f"{pkg}: identity {product!r} is not RoboSeq's (FM-1_965)")
+    if product != "FM-1_976":
+        raise SystemExit(f"{pkg}: identity {product!r} is not RoboSeq's (FM-1_976)")
     if b"FELUCCA-LOADER-1" not in raw:
         raise SystemExit(f"{pkg}: no update loader in it: the installer could not write it")
     if not (ROOT / "build" / "web" / "roboseq.wasm").exists():

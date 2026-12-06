@@ -47,10 +47,10 @@ shasum -a 256 roboseq-0.1.fwsc
 pip3 install mido python-rtmidi
 python3 tools/fm1_install.py --info               # what the FM-1 runs now: write it down
 python3 tools/fm1_install.py roboseq-0.1.fwsc      # the install, about a minute
-python3 tools/fm1_install.py --info               # now: FM-1_965, RoboSeq
+python3 tools/fm1_install.py --info               # now: FM-1_976, RoboSeq
 ```
 
-The tool asks before it writes, and checks after the restart that the FM-1 runs `FM-1_965`.
+The tool asks before it writes, and checks after the restart that the FM-1 runs `FM-1_976`.
 
 ## The checklist
 

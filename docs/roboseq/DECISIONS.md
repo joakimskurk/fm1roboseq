@@ -298,7 +298,7 @@ ARP, K4 is the lead's octave, -2 .. +2 as OCT- / OCT+ (the product owner's first
 up or down"), its fader from the middle; and an octave moved, by the knob or the buttons, takes the key held with it
 at once, gliding there, rather than on the next key. D26's scale arp is gone.
 
-## D31. The identity FM-1_965, one for every build (2026-11-06)
+## D31. The identity FM-1_965, one for every build (2026-11-06; since D48 FM-1_976)
 
 The Firmware Hub's catalogue (thefirmwarehub.com/catalog.json, read 2026-11-06) shows D2's `FM-1_960` taken by
 SID-1 (putchdev) and matched by Makohai, and release 0.N's `FM-1_96N` mostly taken too (961 FOMAJAM, 964 SIDOU, 966
@@ -929,3 +929,16 @@ knobs on every page, and HOME's says "K2/K3 LEFT: BACK A ROLL". The drawn FM-1 o
 where the FM-1 has them, under MASTER and SELECT, named BOARD and CHORDS. `ctl_test` holds it: PRESETS stopped and
 playing and round to the user's, ALGORITHM stopped and playing, neither in the battle nor saved for HOME after it,
 the rolls back, forward, a new one at the last, an edit after going back kept, and a full history in order.
+
+## D48. The identity FM-1_976 (2026-12-06)
+
+D31's `FM-1_965` was free on the Firmware Hub on 2026-11-06. On 2026-11-17 the hub listed Quantum GammaWave (Guille
+Lauría) as `FM-1_965`, so RoboSeq would share its number, and the hub could not tell which of the two an FM-1 runs.
+From the hub's catalog.json of 2026-12-06 the free numbers of the form `FM-1_9NN` (the one the hub and the web
+installers resume an interrupted install for), with no longer number starting with them either, were 912, 914,
+919, 931-936, 939, 942, 945, 949, 951, 952, 971, 972, 976, 978 and 979. The product owner chose `FM-1_976`. All
+else in D31 stands: one identity for every build, the version only in the text. The SMK-37 packages follow:
+`SMK-37 Pro_976`, `SMK-37 Elite_976`, `MKE-P37_976` (free on the hub's SMK-37 list too). An FM-1 running a RoboSeq
+of `FM-1_965` takes the new one as any other firmware, through its update loader. The project stays where it is, in
+RoboSeq's own sectors, known by the store's magic (`RSEQ`), not by the identity: worth a look on the FM-1 the first
+time the new one goes on over the old.
