@@ -1,6 +1,8 @@
 # Every push and pull request: the host tests, Dinghy's platform tests and the real FM-1 package, built and attested
-# by the shared zvenson/fm1-build workflow (JieLi toolchain + AC79 SDK), as SkurkyMello does. A tag vX.Y also
-# publishes the release. On main also the page (the site job below).
+# by the shared zvenson/fm1-build workflow (JieLi toolchain + AC79 SDK): the Firmware Hub shows "Built from source on
+# GitHub" only for packages it signed. A tag vX.Y also publishes the release: the release package first
+# (build/roboseq-X.Y.fwsc, the one the release carries), then the everyday build the tests and the page use, the FM-1
+# last, as the tests expect. On main also the page (the site and deploy jobs below). As Star Distroyer's.
 name: build
 
 on:
@@ -14,26 +16,68 @@ jobs:
   build:
     uses: zvenson/fm1-build/.github/workflows/build.yml@v1
     permissions:
-      contents: write
-      id-token: write
+      contents: write          # the release on a tag
+      id-token: write          # the attestation's signing identity
       attestations: write
     with:
       build: |
-        if [ "$GITHUB_REF_TYPE" = tag ]; then ./build.sh --release "${GITHUB_REF_NAME#v}"; else ./build.sh; fi
+        if [ "$GITHUB_REF_TYPE" = tag ]; then ./build.sh --release "${GITHUB_REF_NAME#v}"; fi
+        ./build.sh
       test: sh tests/run_roboseq.sh && sh tests/run_host.sh && sh tests/run_tests.sh
-      packages: build/roboseq*.fwsc
+      packages: ${{ github.ref_type == 'tag' && 'build/roboseq-[0-9]*.fwsc' || 'build/roboseq.fwsc' }}
 
   # The page (GitHub Pages, https://joakimskurk.github.io/fm1roboseq/): RoboSeq's page and its installer in the
-  # browser (Web MIDI), with the package this run built and tested, the demos the app plays on the host, and RoboSeq
-  # to play in the browser (web/render_demos.sh, web/app/build.sh, web/make_site.py). From main only, as Star Distroyer's, VaveHero's and FM-1 Clock's. GitHub
-  # Pages takes its site from GitHub Actions (Settings -> Pages); while it is off this job says so and publishes
-  # nothing (the build stays green).
+  # browser (Web MIDI), the cheat sheet, the demos the app plays on the host, and RoboSeq to play in the browser
+  # (web/render_demos.sh, web/app/build.sh, web/make_site.py). From main only (a push, or run by hand: after a new
+  # release, so the page installs it at once); GitHub Pages takes its site from GitHub
+  # Actions (Settings -> Pages). Built and uploaded here, deployed by the next job: deploy-pages in the same job as the
+  # upload missed the artifact now and then in Star Distroyer ("No artifacts named github-pages"); a job of its own
+  # starts once the upload is finished.
   site:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+      - name: ffmpeg, numpy and Pillow (the audio, the spectra); clang and lld (RoboSeq for the browser)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil clang lld
+      - name: The demos (the app on the host)
+        run: sh web/render_demos.sh
+      - name: RoboSeq to play on the page (the firmware's own code, WebAssembly)
+        run: sh web/app/build.sh
+      # The page installs the newest release, the one tried on an FM-1 (for the Firmware Hub); until there is one with
+      # a package, the package this run built and tested
+      - name: The package the page installs
+        id: pkg
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName' 2>/dev/null || true)
+          if [ -n "$tag" ] && gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "roboseq-${tag#v}.fwsc" -D rel; then
+            echo "file=rel/roboseq-${tag#v}.fwsc" >> "$GITHUB_OUTPUT"; echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+            echo "::notice title=The page installs::the release $tag"
+          else
+            echo "file=build/roboseq.fwsc" >> "$GITHUB_OUTPUT"; echo "version=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+            echo "::notice title=The page installs::this run's build (no release with a package)"
+          fi
+      - name: The site
+        run: python3 web/make_site.py "${{ steps.pkg.outputs.file }}" "${{ steps.pkg.outputs.version }}" _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: site
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
       pages: write
       id-token: write
     concurrency:
@@ -43,35 +87,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: packages
-      - name: GitHub Pages switched on?
-        id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
-            echo "on=1" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice title=GitHub Pages is off::Settings -> Pages -> Build and deployment -> Source: GitHub Actions, then run the build again"
-            echo "on=0" >> "$GITHUB_OUTPUT"
-          fi
-      - name: ffmpeg, numpy and Pillow (the audio, the spectra); clang and lld (RoboSeq for the browser)
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil clang lld
-      - name: The demos (the app on the host)
-        run: sh web/render_demos.sh
-      - name: RoboSeq to play on the page (the firmware's own code, WebAssembly)
-        run: sh web/app/build.sh
-      - name: The site
-        run: python3 web/make_site.py build/roboseq.fwsc "dev-${GITHUB_SHA::7}" _site
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.pages.outputs.on == '1'
-        with:
-          path: _site
       - id: deploy
-        if: steps.pages.outputs.on == '1'
         uses: actions/deploy-pages@v4
