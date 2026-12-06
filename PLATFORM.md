@@ -26,10 +26,10 @@ Kept small, so a later Dinghy can be merged by diffing these files.
 | file | change |
 | --- | --- |
 | `firmware/src/dinghy.c` | renamed `roboseq.c`: the app; `APP_NAME "ROBOSEQ"`, `STORE_MAGIC` "RSEQ" |
-| `tools/build.py` | compiles `roboseq.c`; outputs `roboseq.*`; identity `FM-1_976` for every build (D31, D48); loader screen "ROBOSEQ" in mint `0x8FFA`; data family `ROBOSEQ` |
+| `tools/build.py` | compiles `roboseq.c`; outputs `roboseq.*`; identity `FM-1_7626737` for every build (D31, D49); loader screen "ROBOSEQ" in mint `0x8FFA`; data family `ROBOSEQ` |
 | `build.sh` | a comment |
 | `tests/run_host.sh` | builds `roboseq.c` as `build/host/roboseq` |
-| `tests/run_tests.sh` | `roboseq.*` names; the SMK-37 packages' identities `_976`; the loader's screen tested with RoboSeq's own name and colour (`tools/build.py`), so a letter its font lacks fails |
+| `tests/run_tests.sh` | `roboseq.*` names; the SMK-37 packages' identities `_7626737`; the loader's screen tested with RoboSeq's own name and colour (`tools/build.py`), so a letter its font lacks fails |
 | `firmware/loader/ldr_screen.c` | a Q in the loader's 5 x 7 letters (at the end of `LDR_CH` and its font): Dinghy's has none, so the loader showed "ROBOSE" (2026-12-06; J and Z are missing upstream too) |
 | `tests/install_test.py` | `roboseq.*` names |
 | `README.md` | moved to `docs/DINGHY_README.md`; RoboSeq's README in its place |

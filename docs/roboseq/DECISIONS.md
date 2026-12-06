@@ -298,7 +298,7 @@ ARP, K4 is the lead's octave, -2 .. +2 as OCT- / OCT+ (the product owner's first
 up or down"), its fader from the middle; and an octave moved, by the knob or the buttons, takes the key held with it
 at once, gliding there, rather than on the next key. D26's scale arp is gone.
 
-## D31. The identity FM-1_965, one for every build (2026-11-06; since D48 FM-1_976)
+## D31. The identity FM-1_965, one for every build (2026-11-06; since D48 FM-1_976, since D49 FM-1_7626737)
 
 The Firmware Hub's catalogue (thefirmwarehub.com/catalog.json, read 2026-11-06) shows D2's `FM-1_960` taken by
 SID-1 (putchdev) and matched by Makohai, and release 0.N's `FM-1_96N` mostly taken too (961 FOMAJAM, 964 SIDOU, 966
@@ -930,7 +930,7 @@ where the FM-1 has them, under MASTER and SELECT, named BOARD and CHORDS. `ctl_t
 playing and round to the user's, ALGORITHM stopped and playing, neither in the battle nor saved for HOME after it,
 the rolls back, forward, a new one at the last, an edit after going back kept, and a full history in order.
 
-## D48. The identity FM-1_976 (2026-12-06)
+## D48. The identity FM-1_976 (2026-12-06; since D49 FM-1_7626737)
 
 D31's `FM-1_965` was free on the Firmware Hub on 2026-11-06. On 2026-11-17 the hub listed Quantum GammaWave (Guille
 Lauría) as `FM-1_965`, so RoboSeq would share its number, and the hub could not tell which of the two an FM-1 runs.
@@ -942,3 +942,24 @@ else in D31 stands: one identity for every build, the version only in the text. 
 of `FM-1_965` takes the new one as any other firmware, through its update loader. The project stays where it is, in
 RoboSeq's own sectors, known by the store's magic (`RSEQ`), not by the identity: worth a look on the FM-1 the first
 time the new one goes on over the old.
+
+## D49. The identity FM-1_7626737 (2026-12-06)
+
+Submitted to the Firmware Hub as `FM-1_976` (0.1.1), RoboSeq was refused: "FM-1_976 – already another card's: zp12".
+No firmware answers with 976, but zp12 (zvenson) holds the range `FM-1_97[0-689]` for its next versions, and the
+hub's identity check (its submit page, against catalog.json) counts a number inside a card's range as taken; only the
+catch-all `FM-1_\d{3,8}` some cards carry is left out. D48 looked at the numbers the cards answer with, not at their
+ranges. With the ranges, every `FM-1_900` to `FM-1_999` is taken (catalog.json of 2026-12-06 15:56 UTC).
+
+D31 and D48 kept to `FM-1_9NN` because the hub and the web installers resume a cut-off install only for that form.
+That form is the waiting loader's name over USB, not the package's identity: Dinghy's update loader
+(`firmware/loader/loader.c`) always answers `ota-FM-1_900`, whatever the identity, and the page's installer
+(`web/fm1ota.js`, `OUR_LOADER`) and the hub look for that. So the identity need not be `FM-1_9NN`, and the hub
+advises a long number of one's own.
+
+The product owner chose `FM-1_7626737`: "ROBOSEQ" on a phone keypad (R 7, O 6, B 2, O 6, S 7, E 3, Q 7), free on the
+hub, inside no card's range, and no card's number starts with it or it with one. All else in D31 stands: one identity
+for every build, the version only in the text. The SMK-37 packages follow: `SMK-37 Pro_7626737`, `SMK-37
+Elite_7626737` (20 characters, the most a 20-block package holds), `MKE-P37_7626737`. RoboSeq 0.1.2 carries it. As in
+D48, an FM-1 running an earlier RoboSeq (`FM-1_965`, `FM-1_976`) takes the new one through its update loader, and the
+project stays in RoboSeq's own sectors (`RSEQ`).

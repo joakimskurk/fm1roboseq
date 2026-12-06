@@ -169,14 +169,14 @@ P25Q80 and the UC25HQ80 of units sold since autumn 2026. It starts the screen as
 
 ```sh
 pip3 install mido python-rtmidi
-python3 tools/fm1_install.py roboseq-0.1.1.fwsc
+python3 tools/fm1_install.py roboseq-0.1.2.fwsc
 python3 tools/fm1_install.py --info        # what the FM-1 runs now
 ```
 
 The first time, go through **[FIRST_FLASH.md](FIRST_FLASH.md)**: what to check, what to send back, and the way back.
 RoboSeq keeps its project in flash sectors of its own and does not read other firmwares' projects or samples. To go
 back to another firmware, use the [FM-1 Firmware Hub](https://thefirmwarehub.com) in Chrome or Edge, or hold **OCT-**
-while switching on for the updater. RoboSeq identifies itself as `FM-1_976`, free on the Hub (checked 2026-12-06),
+while switching on for the updater. RoboSeq identifies itself as `FM-1_7626737` ("ROBOSEQ" on a phone keypad), free on the Hub (checked 2026-12-06),
 the same for every version.
 
 ## Your first five minutes

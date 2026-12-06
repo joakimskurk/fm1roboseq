@@ -55,7 +55,7 @@ done
 $CC -DBOARD_SMK37=1 -o "$OUT/ldr_test_smk" tests/ldr_test.c
 run "update loader, SMK-37: app area 0x4000-0x9CFFF, protected ranges untouched" "$OUT/ldr_test_smk" "$OUT/smk_old.fwsc" "$OUT/smk_new.fwsc"
 found=0
-for m in ":SMK-37 Pro_976" "-elite:SMK-37 Elite_976" "-mke:MKE-P37_976"; do   # one identity for every build (D31)
+for m in ":SMK-37 Pro_7626737" "-elite:SMK-37 Elite_7626737" "-mke:MKE-P37_7626737"; do   # one identity for every build (D31)
     for f in build/roboseq*-smk37${m%%:*}.fwsc; do
         [ -f "$f" ] || continue
         found=1

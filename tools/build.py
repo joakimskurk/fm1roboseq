@@ -9,7 +9,7 @@ Outputs in build/: roboseq.bin (app), loader/ota.bin (update loader),
 roboseq.fwsc (package). See docs/DINGHY_README.md for the toolchain and the SDK.
 
 --board smk37 (or BOARD=smk37) builds for the M-Vave SMK-37 (docs/SMK37.md): -DBOARD_SMK37=1 for the app and the
-loader, identity SMK-37 Pro_976 (every build, as the FM-1's FM-1_976: D31), the SMK flash layout (fm1pkg_make.py, app slot
+loader, identity SMK-37 Pro_7626737 (every build, as the FM-1's FM-1_7626737: D31, D49), the SMK flash layout (fm1pkg_make.py, app slot
 0x97400), the package build/roboseq-smk37.fwsc. --model elite / mke (or MODEL=) with smk37: the same build under the
 SMK-37 Elite's or the MKE-P37's model name (identity, loader and update record; -DSMK_MODEL), so M-Vave's updater
 still takes that unit's factory package: roboseq-smk37-elite.fwsc, -mke.fwsc. The default stays the FM-1.
@@ -55,13 +55,13 @@ SDK_SHA256 = {
 }
 
 BOARD = "fm1"                       # fm1 (default) or smk37: BOARD env or --board
-BOARD_PREFIX = {"fm1": "FM-1_976", "smk37": "SMK-37 Pro_976"}   # the identity, one for every build and release (D31)
+BOARD_PREFIX = {"fm1": "FM-1_7626737", "smk37": "SMK-37 Pro_7626737"}   # the identity, one for every build and release (D31)
 BOARD_DEFS = {"fm1": [], "smk37": ["-DBOARD_SMK37=1"]}
 MODELS = {"pro": "SMK-37 Pro", "elite": "SMK-37 Elite", "mke": "MKE-P37"}   # smk37: one keyboard, three names
 DATA_FAMILY = "ROBOSEQ"             # the SMK store's owner tag (store.h): 1..7 of A-Z 0-9. Your fork: your own
 SCREEN_NAME = "ROBOSEQ"             # the update loader's screen (FM-1, ldr_screen.c): the name and its colour (RGB565)
 SCREEN_COLOUR = 0x8FFA              # RoboSeq mint, #8FFFD1 (the HTML's --accent)
-PRODUCT = "FM-1_976"                # RoboSeq (D31): free on the Firmware Hub (960 is SID-1's, 965 Quantum GammaWave's: D48); FM-1_9NN, so installs resume
+PRODUCT = "FM-1_7626737"            # RoboSeq (D31, D49): "ROBOSEQ" on a phone keypad, free on the Firmware Hub (every FM-1_9NN is taken)
 VERSION = None                      # APP_VER for release builds
 
 
@@ -298,7 +298,7 @@ def mmio_check():
 def main():
     global PRODUCT, VERSION, BOARD, APP_SLOT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--release", metavar="X.Y", help="release build: version string X.Y (the identity stays FM-1_976)")
+    ap.add_argument("--release", metavar="X.Y", help="release build: version string X.Y (the identity stays FM-1_7626737)")
     ap.add_argument("--board", choices=sorted(BOARD_PREFIX), default=None,
                     help="target board: fm1 (default) or smk37 (default: $BOARD, else fm1)")
     ap.add_argument("--model", choices=sorted(MODELS), default=None,

@@ -26,7 +26,7 @@ music.
 ## Phase 0: the foundation (2026-11-05)
 
 - [x] Dinghy 0.4 imported unchanged (`22acb91`), then RoboSeq's name and identity: `roboseq.c`, `ROBOSEQ`,
-      `FM-1_960` (now `FM-1_976`: D31, D48), store magic `RSEQ`, the loader's screen in RoboSeq mint
+      `FM-1_960` (now `FM-1_7626737`: D31, D48, D49), store magic `RSEQ`, the loader's screen in RoboSeq mint
 - [x] `reference/roboseq.html` as the reference (SHA-256 in reference/README.md), the April handoff beside it
 - [x] CLAUDE.md, README.md, PLATFORM.md, DECISIONS.md, this roadmap
 - [x] Makefile (`make test`, `make host`, `make fw`), CI on every push (zvenson/fm1-build, like SkurkyMello)
@@ -34,7 +34,8 @@ music.
       (still Dinghy's sine) boots in fm1-emu 0.4.0 under FM1_STRICT: ROBOSEQ on the screen, a key plays (`make emu`)
 - [x] Check the identity against the Firmware Hub's list: 960 was SID-1's, so `FM-1_965` for every build (D31,
       2026-11-06, from the hub's catalog.json); 965 went to Quantum GammaWave on the hub on 2026-11-17, so
-      `FM-1_976` (D48, 2026-12-06)
+      `FM-1_976` (D48, 2026-12-06); 976 is inside zp12's range on the hub, and every `FM-1_9NN` is taken, so
+      `FM-1_7626737`, "ROBOSEQ" on a phone keypad (D49, 2026-12-06)
 - [x] RoboSeq's own logo for `assets/` (Dinghy's is designburg's, not under the GPL): the firmware's robots and
       lettering, `tools/art/logo.py` writes `assets/roboseq-logo.svg`, `.png` and `roboseq-icon.png` (2026-11-07)
 
@@ -149,7 +150,7 @@ and the limiter.)
       installer in the browser (SLOOP's), the robots, the controls, the battle; the original linked on jhf.no
       (`make site`) (2026-11-08); RoboSeq to play on the page, the firmware compiled to WebAssembly (2026-11-09)
 - [x] Ready for the Firmware Hub (2026-12-06): Dinghy 0.6.1's screen start for the newer FM-1s (PLATFORM.md), the
-      identity `FM-1_976` (D48), the cheat sheet (`web/cheat.html`, on the page), a minute of it played (`make video`:
+      identity `FM-1_7626737` (D48, D49), the cheat sheet (`web/cheat.html`, on the page), a minute of it played (`make video`:
       docs/video/roboseq.mp4), Dinghy's logo out and the JieLi files' licence in, `fmhub.json` with the player, the
       cheat sheet, the video and the sounds line; CI builds the release package on a tag and the page installs it
 - [x] The first release `roboseq-0.1.fwsc` (a `v*` tag: the product owner's call), a pre-release with the notes in
