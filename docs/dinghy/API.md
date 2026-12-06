@@ -1,3 +1,4 @@
+<!-- Dinghy's, changed for RoboSeq by Joakim (joakimskurk), 2026: its links, as it moved to docs/dinghy/. PLATFORM.md lists the changes. -->
 # Dinghy API
 
 Everything [platform.c](../../firmware/src/platform.c) gives your app. One compilation unit: `dinghy.c` includes

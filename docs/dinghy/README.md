@@ -1,6 +1,7 @@
 > **This is Dinghy's own README**, kept as the guide to the platform RoboSeq is built on: the toolchain, the SDK,
 > the host mode. Its status and file names are Dinghy's (`dinghy.c` is RoboSeq's `roboseq.c` here). RoboSeq's README
 > is [the one at the top](../../README.md); what RoboSeq changes in Dinghy is in [PLATFORM.md](../../PLATFORM.md).
+> Changed for RoboSeq by Joakim (joakimskurk), 2026: this note, the links, and Dinghy's logo and screen picture taken out.
 
 # Dinghy
 

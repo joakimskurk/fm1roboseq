@@ -39,6 +39,9 @@ Kept small, so a later Dinghy can be merged by diffing these files.
 | `.github/workflows/release.yml` | replaced by `build.yml` (zvenson/fm1-build, as SkurkyMello) |
 | `firmware/src/platform.c` | with `DINGHY_WEB` (and `DINGHY_HOST`) it includes `web/app/web_host.c` in place of `tests/host.c`: RoboSeq in the browser (D44), the same three lines as FM-1 Clock's |
 
+Each of Dinghy's files changed here says so at its top: "Changed for RoboSeq by Joakim (joakimskurk), 2026;
+PLATFORM.md lists the changes" (GPL-3.0 section 5(a)); the docs in `docs/dinghy/` in a comment or their note.
+
 Nothing else in `firmware/hal/`, `firmware/loader/`, `firmware/app.ld`, `platform.c` or `tests/host.c` is changed but
 upstream's own `f77bf032`, 0.6.1's four files above and the loader's Q.
 

@@ -1,3 +1,4 @@
+<!-- Dinghy's, changed for RoboSeq by Joakim (joakimskurk), 2026: its links, as it moved to docs/dinghy/, and the line on Dinghy's logo. PLATFORM.md lists the changes. -->
 # Make it yours
 
 Dinghy is meant to be copied. This is how a copy becomes your firmware, gets released, and gets into the

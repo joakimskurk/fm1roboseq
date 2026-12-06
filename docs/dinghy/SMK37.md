@@ -1,3 +1,4 @@
+<!-- Dinghy's, changed for RoboSeq by Joakim (joakimskurk), 2026: its links, as it moved to docs/dinghy/. PLATFORM.md lists the changes. -->
 # Dinghy on the SMK-37
 
 The M-Vave **SMK-37** (sold as SMK-37 Pro, SMK-37 Elite and MKE-P37: one keyboard, three names) runs on the FM-1's
