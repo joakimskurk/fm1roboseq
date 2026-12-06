@@ -1,8 +1,13 @@
 {
   "what": "Two robots walk a board of belts, rotators and zaps, and their moves are the music: a band with a lead, an answer, bass, drums and chords. Program them live, build their board, nudge them off their program, play a solo over them, or steer them yourselves in a two-player battle on the beat.",
-  "author": "Joakim (joakimskurk)",
-  "kinds": ["groove"],
-  "cheat": "https://github.com/joakimskurk/fm1roboseq/blob/main/docs/roboseq/CONTROLS.md",
+  "author": "joakimskurk",
+  "kinds": [
+    "groove"
+  ],
+  "play": "https://joakimskurk.github.io/fm1roboseq/#play",
+  "cheat": "https://joakimskurk.github.io/fm1roboseq/cheat.html",
+  "video": "https://raw.githubusercontent.com/joakimskurk/fm1roboseq/HEAD/docs/video/roboseq.mp4",
   "image": "docs/card.png",
-  "color": "#8FFFD1"
+  "color": "#8FFFD1",
+  "sounds": "own: all synthesised in code; the test WAVs are renders of RoboSeq's own browser version"
 }
