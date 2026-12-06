@@ -32,8 +32,11 @@ $CC -o "$OUT/ota_test" tests/ota_test.c
 run "M-UPGRADE entry (FM-1)" "$OUT/ota_test" build/roboseq.fwsc
 head -c 60000 build/roboseq.bin > "$OUT/old_app.bin"
 python3 tools/fm1pkg_make.py "$OUT/old_app.bin" build/loader/ota.bin "$OUT/old.fwsc" >/dev/null
-$CC -o "$OUT/ldr_screen_test" tests/ldr_screen_test.c
-run "update loader's screen (from Skiff): UPDATE MODE, WRITING and its bar, UPDATE FAILED" "$OUT/ldr_screen_test" "$OUT"
+# (with this firmware's own name and colour, as tools/build.py gives them to the loader: a letter the font lacks fails)
+LDR_NAME=$(sed -n 's/^SCREEN_NAME = "\([^"]*\)".*/\1/p' tools/build.py)
+LDR_COLOUR=$(sed -n 's/^SCREEN_COLOUR = \(0x[0-9A-Fa-f]*\).*/\1/p' tools/build.py)
+$CC -DLDR_NAME="\"$LDR_NAME\"" -DLDR_COLOUR="${LDR_COLOUR}u" -o "$OUT/ldr_screen_test" tests/ldr_screen_test.c
+run "update loader's screen (from Skiff): $LDR_NAME, UPDATE MODE, WRITING and its bar, UPDATE FAILED" "$OUT/ldr_screen_test" "$OUT"
 $CC -o "$OUT/ldr_test" tests/ldr_test.c
 run "update loader (FM-1): other app -> this build" "$OUT/ldr_test" "$OUT/old.fwsc" build/roboseq.fwsc
 
