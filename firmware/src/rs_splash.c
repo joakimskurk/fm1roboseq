@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* RoboSeq's splash at boot, after the product owner's draft (2026-11-06), animated: the letters drop in one by one,
+/* RoboSeq's splash at boot, after Joakim's draft (2026-11-06), animated: the letters drop in one by one,
  * the star over them twinkles, the robots come in from the sides to meet in the middle and bob, a heart beats
  * over them, the dots fill as it starts. About 2.6 s; a key or a button skips it. Main loop (rs_screen.c's canvas);
  * the art from tools/art (splash.py: the lettering; robots.py: the robots, drawn twice the size). */

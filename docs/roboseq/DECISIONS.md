@@ -3,7 +3,7 @@
 ## D1. Dinghy 0.4 as the platform (2026-11-05)
 
 Dinghy 0.4 (`22acb91`), as fm1apsis uses it. 0.3 is the version tested on an FM-1 (SkurkyMello is on it, with
-0.4's TRS MIDI IN); 0.4 is tested on the host and in fm1-emu. Chosen for one platform across the user's ports and
+0.4's TRS MIDI IN); 0.4 is tested on the host and in fm1-emu. Chosen for one platform across Joakim's ports and
 its newer MIDI; the hardware risk is known and stays in ROADMAP phase 4.
 
 ## D2. The identity FM-1_96N (2026-11-05)
@@ -20,7 +20,7 @@ otherwise.
 
 ## D4. Playability is a requirement (2026-11-05)
 
-The product owner: RoboSeq on the FM-1 must have an element of playability, even if unorthodox. ROADMAP.md holds it
+Joakim: RoboSeq on the FM-1 must have an element of playability, even if unorthodox. ROADMAP.md holds it
 as rules P1-P4; the playing model is chosen in phase 3, after trying it on the host.
 
 ## D5. What SkurkyMello taught (2026-11-05)
@@ -69,7 +69,7 @@ In the HTML the reverb's return goes into the FX bus, and the FX bus sends into 
 reverb -> fxGain, a cycle without a DelayNode, which Web Audio silences. Measured with the HTML's own buildAudio()
 under Tone.Offline (tools/tone-ref/probe_chain.mjs): the collision, rotator, pulse, the reset jingle and the coin
 give no sound at all, and no bus has any reverb. With the return to the master instead, they sound (collision
--24 dBFS, coin -23 dBFS) and the melody gets its tail. The product owner, 2026-11-06: make it as it should have been,
+-24 dBFS, coin -23 dBFS) and the melody gets its tail. Joakim, 2026-11-06: make it as it should have been,
 musically. So the port's reference is the HTML with that one connection changed (`hallReverb.connect(masterGain)`,
 UNCYCLED in tools/tone-ref); everything else stays the HTML's.
 
@@ -128,7 +128,7 @@ hair at a few points, in Chromium against its own model too).
 
 ## D15. The playing model: the robots are the instrument (2026-11-06)
 
-The product owner, 2026-11-06, on how RoboSeq is played on the FM-1: maybe a simple melody with a sequencer over
+Joakim, 2026-11-06, on how RoboSeq is played on the FM-1: maybe a simple melody with a sequencer over
 it, or something like it, later; perhaps it is enough to manipulate the robots; and the robots' movement sequencers
 (their registers) decide the music, as in the HTML. So phase 3 starts there: playing is reaching into the robots
 and their registers while they run, the music following from where they go, as the HTML's does. A melody layer
@@ -136,21 +136,21 @@ of the FM-1's own is not ruled out but waits; it is taken up step by step, once 
 
 ## D16. The keys on the board: registers on the white keys, steering on the black ones (2026-11-06)
 
-The product owner chose both ways of reaching the robots. The white keys are the 16 steps of one bot's register
+Joakim chose both ways of reaching the robots. The white keys are the 16 steps of one bot's register
 (SEQ picks which, OCT- / OCT+ its next 16): a key turns its step to the next action, as the HTML's step card does
 (cycleAction). The black keys steer: a key makes that bot's next move this action, once (prob 100 %, its step's
 modifier kept, so it sounds like the step it replaces), then its register goes on. Five per bot: TURN L, MOVE,
 TURN R (left, ahead, right under the hand), DASH and PING; BACK and WAIT stay in the registers. The eleventh swaps the
 registers, as the HTML's REG SWAP. The steer is the player's, not the HTML's: with none the game is the HTML's tick
 for tick (the traces hold that). Both registers run down the board's sides, Scout-7's left and Echo-3's right, top to bottom as the white keys
-left to right (the product owner, 2026-11-06: one row alone confused); the one on the keys bright. The step framed
+left to right (Joakim, 2026-11-06: one row alone confused); the one on the keys bright. The step framed
 is the one the register plays (step mod its
 length); the HTML frames the step's number, which is off the card when the register is shorter than the loop.
 docs/roboseq/CONTROLS.md has the rules (C1-C6).
 
 ## D17. Each bot keeps its side of a tile, at one size (2026-11-06)
 
-The product owner, on two bots meeting on a tile: let them keep their size the whole way, Scout-7 always on the
+Joakim, on two bots meeting on a tile: let them keep their size the whole way, Scout-7 always on the
 left of its tile and Echo-3 always on the right, which makes more sense overall. So both are drawn small (18 x 18
 at 1 px, the HTML's build), at the foot of the tile, each in its own half, its facing over its head, a steer over it.
 Two on one tile is then nothing special: both are there, a dash's clash star over the one hit, the love heart over
@@ -158,13 +158,13 @@ the two. (The HTML draws a bot large in its cell and two as minis side by side.)
 
 ## D18. No badge over a steered bot: the board stays lovely chaos (2026-11-06)
 
-The product owner: the steps often run fast, and this is meant to be a bit of lovely chaos; an extra icon over the
+Joakim: the steps often run fast, and this is meant to be a bit of lovely chaos; an extra icon over the
 robots is not needed. So a steer shows only in what the bot does on its next move, heard and seen there (C5),
 not as a badge beforehand. The facing over a bot's head stays (the HTML's dirArrow).
 
 ## D19. The pages on the FM-1's buttons, every part of the HTML on one (2026-11-06)
 
-The product owner: all of the HTML's parts come over, made for the FM-1 ("FM-1-ified"), and the page with the
+Joakim: all of the HTML's parts come over, made for the FM-1 ("FM-1-ified"), and the page with the
 whole sequence scrolls fully. The pages and their buttons: HOME the board; SEQ the sequence, both registers as one
 list of up to 64 steps that glides (KNOB2 a row, OCT- / OCT+ sixteen; it follows the step playing three seconds
 after the player let go); SCL Voice Mod (Seq 1); ARP Seq 2; LFO the drums; FX the mix; ENV the boards; GLO the
@@ -183,7 +183,7 @@ without a button, is KNOB4.
 
 ## D21. A lead to play solo over the robots, on REC (2026-11-06)
 
-The product owner wanted to play solo on the keys over the robots with a typical SID lead, and chose REC to switch
+Joakim wanted to play solo on the keys over the robots with a typical SID lead, and chose REC to switch
 the keys to it. Not the HTML's (it has no keyboard voice): a lead of our own (rs_lead.c), monophonic as a SID voice,
 the last key held winning and a glide (~45 ms) when played legato; a pulse wave whose width sweeps 20-80 % at
 0.7 Hz; a vibrato of +-1/4 semitone at 5.5 Hz coming in after 250 ms held; a resonant two-pole low-pass opening
@@ -195,13 +195,13 @@ played then: P1). LEAD and its octave show on every page. REC's later job, recor
 
 ## D22. A half speed between the HTML's normal and quarter (2026-11-06)
 
-The product owner: with 2 or 4 ticks per move it gets very fast; 1/2 works better with the ticks. The HTML has
+Joakim: with 2 or 4 ticks per move it gets very fast; 1/2 works better with the ticks. The HTML has
 only a playbackRate of 1 or 0.25. GLO's KNOB4 now steps 1/1, 1/2, 1/4 (the model's `quarter`: 0, 2, 1; 1 stays the
 HTML's quarter, so the traces are unchanged), and every step's length follows it as it follows the HTML's quarter.
 
 ## D23. The lead, sharper and further back, with its echo (2026-11-06)
 
-The product owner, on D21's lead: more open, a little lower in the mix, more delay, a real sharp SID lead with some
+Joakim, on D21's lead: more open, a little lower in the mix, more delay, a real sharp SID lead with some
 folding and PWM. So: the pulse and the saw together (the SID's combined waves, more or less), the pulse's width
 sweeping 10-90 % at 1.6 Hz, folded back where it is driven past its edge (drive 1.35, more on each attack); the
 filter open (1.8 kHz plus the note's pitch, up to 4.5 kHz more on the attack, little resonance); a stereo
@@ -211,7 +211,7 @@ ping-pong delay on the lead alone, three steps long (a dotted eighth of the play
 
 ## D24. The board colours the whole sound, a little (2026-11-06)
 
-The product owner: a parameter by which the board's layout does a tiny bit to the whole sound, so that not
+Joakim: a parameter by which the board's layout does a tiny bit to the whole sound, so that not
 everything is quite the same. rs_mix_colour counts the tiles: an open board makes the reverb's room longer (up to
 1.35 times), crates shorter (down to 0.75); pulse pads send more to it (they cool), zap rails less (drier); zaps
 and belts tilt the master brighter, pulses warmer (a tilt around 1 kHz, up to +-35 %); zaps and rotators drive it
@@ -219,9 +219,9 @@ a little (a soft cubic, up to 0.4). The default board's room and send are the HT
 the way it goes, 0-100 % (40 % at start); at 0 % the sound is the HTML's exactly (colour_test holds it for every
 board). It changes with the board, as the board changes with the loop, gliding there.
 
-## D25. A splash at boot, animated, after the product owner's draft (2026-11-06)
+## D25. A splash at boot, animated, after Joakim's draft (2026-11-06)
 
-The product owner drew a splash (the RoboSeq lettering in mint with a star over it and three red strokes under,
+Joakim drew a splash (the RoboSeq lettering in mint with a star over it and three red strokes under,
 Scout-7 and Echo-3 either side of a pulse pad and its rings (the board's own pulse tile), a floor, a row of dots, coloured corners) and asked for
 it animated; then: the robots closer together with a small, simple heart, "Seq" in yellow, the red strokes gone. rs_splash.c draws it from our art
 (tools/art/splash.py's lettering, the robots twice the size): the letters drop in one after the other ("Robo" mint,
@@ -231,7 +231,7 @@ The sound runs meanwhile.
 
 ## D26. With REC on, the knobs play the lead too (2026-11-06)
 
-The product owner: in the lead's mode K1-K4 become performance controls for it: the filter's cutoff, the delay's
+Joakim: in the lead's mode K1-K4 become performance controls for it: the filter's cutoff, the delay's
 intensity, an arp up or down by where the knob is turned, in time and in the scale, and one more that makes sense.
 So, on every page while REC is lit: K1 the cutoff (a quarter to 2.5 times D23's, the middle as before); K2 the echo
 (heard 0-0.8, fed back 0.25-0.7); K3 the arp, off in the middle, turned right it climbs, left it falls, further
@@ -239,12 +239,12 @@ more notes (2-7), in thirds of the scale Voice Mod is on (its root under it), on
 (the main loop hands the lead each step's time), the filter plucked on each, the key's own note again when off;
 K4 the bite, the one more: how hard the wave is folded and how wide the PWM swings. While REC is on the four are
 faders in the page's own header line (between the registers on the board), their names on them in white over a
-muted teal fill and a dark empty part, so nothing lies over the board (the product owner: no overlapping; the LEAD
+muted teal fill and a dark empty part, so nothing lies over the board (Joakim: no overlapping; the LEAD
 badge went with it, REC's light says it). The pages' own knobs wait while REC is on.
 
 ## D27. ARP: the keys a chord, arpeggiated in time; Seq 2 behind SCL (2026-11-06)
 
-The product owner: with an ARP button, toggling it should put the keys in an arp mode where chords are held, a knob
+Joakim: with an ARP button, toggling it should put the keys in an arp mode where chords are held, a knob
 turns the arp's kind, the button lit while it is on; and the arp's adjustment on K4. So ARP now toggles that mode
 (lit; it brings the lead with it, REC off takes both away): the keys held, low to high (up to eight), are played a
 note each step the robots take, as K4 lays them: up, down, up and down, up over two octaves, down over two, random
@@ -254,7 +254,7 @@ Mod) and Seq 2, the HTML's two small sequencers side by side (D19 amended).
 
 ## D28. The builders: the sequence and the board, built a game's way with WASD (2026-11-06)
 
-The product owner: the movement sequencer more as in the HTML, scrolled up and down with SELECT; a custom board
+Joakim: the movement sequencer more as in the HTML, scrolled up and down with SELECT; a custom board
 built with the first keys as WASD and a key for each kind of tile further up, more like a game; the same way for
 the movement sequencer. Thought through, as follows.
 
@@ -280,7 +280,7 @@ play is playing: it is heard on the next step or loop (P1).
 
 ## D29. PLAY flashes the beat; the arp goes faster on SELECT (2026-11-06)
 
-The product owner: PLAY should flash the tempo; in the lead's mode the arp should go faster still. PLAY's light now
+Joakim: PLAY should flash the tempo; in the lead's mode the arp should go faster still. PLAY's light now
 flashes 100 ms on every beat as it is heard (every fourth move: every 4 x ticks-per-move steps, so it follows the
 tempo, the speed and the ticks), and is dark when stopped. While the lead plays SELECT has nothing else to do (the
 keys are the lead's), so it sets the arp's notes a step, 1 to 4 (sixteenths, thirty-seconds, triplets of them,
@@ -289,12 +289,12 @@ step the lead plays the rest as their times come. The rate shows small on the AR
 
 ## D30. Only ARP arpeggiates; K4 is the octave without it (2026-11-06)
 
-The product owner: with D29 the arp could run without the ARP button lit, out of key, and its speed should be one of
+Joakim: with D29 the arp could run without the ARP button lit, out of key, and its speed should be one of
 ARP's own settings. The arp without ARP was D26's scale arp on K4: thirds of Voice Mod's scale from the key held,
 which needn't be the key the player is in, and SELECT made it faster. Now only ARP arpeggiates (the chord held, its
 notes the player's own), and its settings are ARP's: K4 its kind, SELECT its notes a step (1-4, shown on the fader
 only while ARP is lit; outside ARP, SELECT does what the page has it do and the lead plays a note a step). Without
-ARP, K4 is the lead's octave, -2 .. +2 as OCT- / OCT+ (the product owner's first wish for K4 was "octave, or an arp
+ARP, K4 is the lead's octave, -2 .. +2 as OCT- / OCT+ (Joakim's first wish for K4 was "octave, or an arp
 up or down"), its fader from the middle; and an octave moved, by the knob or the buttons, takes the key held with it
 at once, gliding there, rather than on the next key. D26's scale arp is gone.
 
@@ -303,7 +303,7 @@ at once, gliding there, rather than on the next key. D26's scale arp is gone.
 The Firmware Hub's catalogue (thefirmwarehub.com/catalog.json, read 2026-11-06) shows D2's `FM-1_960` taken by
 SID-1 (putchdev) and matched by Makohai, and release 0.N's `FM-1_96N` mostly taken too (961 FOMAJAM, 964 SIDOU, 966
 GR!MM, 968 RUPTURE, 969 Demake and Kitten Synths). With a shared identity the hub cannot tell which firmware an
-FM-1 runs. The product owner chose `FM-1_965`: free there, and of the form `FM-1_9NN` the hub and the web installers
+FM-1 runs. Joakim chose `FM-1_965`: free there, and of the form `FM-1_9NN` the hub and the web installers
 resume an interrupted install for. One identity for every build, dev and release, as the hub allows ("same asset
 name and same identity is fine"): the version is only in the text (`--release X.Y`), so a release can never drift
 onto another firmware's number. The SMK-37 packages follow: `SMK-37 Pro_965`, `SMK-37 Elite_965`, `MKE-P37_965`.
@@ -315,7 +315,7 @@ The README's screens and the Hub's card are drawn without it.
 
 ## D32. ENV shows every board; pressed again it builds one (2026-11-06)
 
-The product owner missed the overview of all the boards (phase 3's ENV page, gone with D28's builder, which left
+Joakim missed the overview of all the boards (phase 3's ENV page, gone with D28's builder, which left
 the presets on KNOB1 and only the playing board's name over the board: while playing, a preset turned in waited for
 the loop with nothing on the screen saying which). ENV now opens the boards, as the HTML's Battle Board panel lists
 them: the six presets, a reroll and the user board, each a card with its white key and its tiles small (the tile art
@@ -328,7 +328,7 @@ are the ones loading gives).
 
 ## D33. PLUS: RoboSeq's own music on top of the HTML's, CLASSIC one turn away (2026-11-06)
 
-The product owner loves what plays when the app starts (DEFAULT and MAZE most) and wants more musicality and more
+Joakim loves what plays when the app starts (DEFAULT and MAZE most) and wants more musicality and more
 variation, harmonically, in the sound and in the drums, and a much smarter random for Voice Mod, with the old system
 kept as a backup. So the music has two modes, on GLO's SELECT (shown at the top right): **CLASSIC** is the HTML's,
 note for note as the traces and the parity hold it (rs_default's, so every HTML test runs on it), and **PLUS**,
@@ -378,7 +378,7 @@ answered on the and of each beat: its note a fifth up in its scale, half a step 
 voice. (A swing was tried in thought and left out: the lead's arp steps with the straight grid, and the robots'
 tight feel is the HTML's.)
 
-**D33e. What went wrong in PLUS's first version (2026-11-07).** The product owner heard many wrong notes and
+**D33e. What went wrong in PLUS's first version (2026-11-07).** Joakim heard many wrong notes and
 dissonance in the first PLUS renders. The cause: D33a and D33b took Voice Mod's root as the chord's pitch, so the
 bass played Eb and Bb under melodies the HTML had quantized to C major, the beats were pulled to those notes, and
 the roll changed the scale (on C) with every chord. 8.3 % of PLUS's pitched notes were outside their step's scale.
@@ -391,7 +391,7 @@ scale, and 0 of 54,223 notes struck together a semitone, a major seventh or a tr
 
 (Its lead, its second voice and its bass are D35's now; the rest stands.)
 
-The product owner, on the corrected D33b: a little better, but held back by keeping the old; a new algorithm, with
+Joakim, on the corrected D33b: a little better, but held back by keeping the old; a new algorithm, with
 the sound kept. So PLUS no longer voices the HTML's notes: for the bots' four voices (Scout-7's main and ping,
 Echo-3's FM and sub) the HTML's score is dropped and rs_score_plus writes the music anew from the same game, each
 bot a musician (the voices, the mix, the drums of D33c, the room of D33d and Voice Mod's roll of D33a stay):
@@ -419,7 +419,7 @@ boards (the HTML's 1.4 to 4.4) with no leap past an octave but a dash's, A spars
 
 ## D35. PLUS: tunes that come back, a groove a board (2026-11-07)
 
-The product owner, on D34: a step the right way, but the bass much the same on every board, and the melody still
+Joakim, on D34: a step the right way, but the bass much the same on every board, and the melody still
 sounds random. The piano roll said why: Scout-7 struck a new note on nearly every sixteenth, from positions that
 jump, voice-led to the nearest octave so a bar never quite came back; and every board had the same walking bass. So:
 
@@ -451,7 +451,7 @@ than B, and as before 0 notes outside the scale, 0 rubs, chord tones on the beat
 
 ## D36. PLUS: the board in the synths, peaks, phrase ends (2026-11-07)
 
-The product owner, on D35: much better; the board's layout should say something about the synths too, a little;
+Joakim, on D35: much better; the board's layout should say something about the synths too, a little;
 better still, and now and then the intensity the original had (PLUS sits in between); the demos should roll the
 movement registers a couple of times.
 
@@ -492,7 +492,7 @@ the bass's pump keep to the chord's tones that sound with Scout-7's (a diminishe
 
 ## D37. PLUS: the tiles shape the notes, a vibrato, the HTML's arp rules (2026-11-07)
 
-The product owner, on D36 and docs/roboseq/MUSIC.md (now ENGINES.md): quite good now; boards more distinct, a little vibrato on
+Joakim, on D36 and docs/roboseq/MUSIC.md (now ENGINES.md): quite good now; boards more distinct, a little vibrato on
 longer notes, the arpeggio more varied, every rule making sense by the movement and the blocks the robots hit.
 
 **D37a. A note's gesture.** A note can carry a pitch gesture (rs_note.fx, RS_FX_*), carried to the voice with its
@@ -539,7 +539,7 @@ two octaves hot, the other shape far apart, every tone in the scale.
 
 ## D38. Progressions: 73 named ones in six keys, FOLLOW and the chain (2026-11-07)
 
-The product owner: look over the progressions' random, so there are many variations; and pick other progressions in
+Joakim: look over the progressions' random, so there are many variations; and pick other progressions in
 a chain, or follow.
 
 **The bank.** D33a drew from about 30 four-chord progressions, all on C, and a fifth of the time from random roots
@@ -593,7 +593,7 @@ plus_test:
 
 ## D39. The engines: BAND and ORIGINAL; ENGINES.md (2026-11-07)
 
-The product owner: the engine, PLUS or CLASSIC, as a setting in the firmware, under GLO; and a proper overview on
+Joakim: the engine, PLUS or CLASSIC, as a setting in the firmware, under GLO; and a proper overview on
 GitHub of what everything does in both engines, under the names that fit best.
 
 **The setting.** It was there since D33, on GLO's SELECT ("SEL MUSIC"). Now the header says what it is, `SEL ENGINE`
@@ -615,7 +615,7 @@ The README's sound section is the short form, and links it.
 
 ## D40. BAND: Scout-7 in front, Echo-3 under it (2026-11-07)
 
-The product owner: quite good, but the first robot is often low and the second a little too high. Measured both ways:
+Joakim: quite good, but the first robot is often low and the second a little too high. Measured both ways:
 
 | | Pitch | Level through the mix |
 |---|---|---|
@@ -645,7 +645,7 @@ band_test (each robot's voice alone through the mix, 12 loops a board):
 
 ## D41. BAND's kit: punch, and the board and the moves in the drums (2026-11-07)
 
-The product owner: more punch in the drums by design, and some of their parameters changing with the board and the
+Joakim: more punch in the drums by design, and some of their parameters changing with the board and the
 movement. The HTML's kit is a sine kick at C1, 33 Hz, gliding from 196 Hz, most of it under what a small speaker
 plays, and a snare and a hihat of plain white noise, the hihat dying in 40 ms whatever its length (so an open hat or
 a crash was a closed one). ORIGINAL keeps it bit for bit: its hits carry no tone.
@@ -694,7 +694,7 @@ The model's fingerprint stays 150e92e1: the selfcheck plays the HTML's hits.
 
 ## D42. The battle mode: two players on the beat (2026-11-07)
 
-The product owner: a last mode, and it must work well: a two-player battle. Each side of the keyboard is WASD and an
+Joakim: a last mode, and it must work well: a two-player battle. Each side of the keyboard is WASD and an
 action to strike; held, the way you go is a step on the beat (moving on the beat as Crypt of the NecroDancer has
 it); rounds, then "<robot> wins" with the winning robot's picture. Along the way, in their words:
 - not best of three: the rounds set before the match, a score bar of segments down each side, where HOME shows the
@@ -744,7 +744,7 @@ it); rounds, then "<robot> wins" with the winning robot's picture. Along the way
 - **The fight** shows the names with the round between them, the score bars down the sides, the arena whose frame
   flashes on the beat, a strike's flash the way it struck (white on a hit), the star on the one hit, and the
   overheat's glowing tiles. Each robot's life is at the foot.
-- **Later (2026-11-08), in the board's own art:** the product owner found the white bars (the beat's frame, the
+- **Later (2026-11-08), in the board's own art:** Joakim found the white bars (the beat's frame, the
   strike) out of the design. On the beat the frame lights mint and the splash's corners in each robot's colour
   (Scout-7's side red, Echo-3's orange; dim between the beats); a strike is three chevrons the way it struck, in the
   striker's colour, outlined and lit as the step icons, brighter to the front, the front one white on a hit.
@@ -765,7 +765,7 @@ it); rounds, then "<robot> wins" with the winning robot's picture. Along the way
 match on each of the six arenas. Every match ends: 24 rounds of 46 beats on average, 12 hits of 15 strikes, and no
 one hit two beats running.
 
-**D42, later the same day: the keys.** The product owner, on the screens: a white key free between WASD and the
+**D42, later the same day: the keys.** Joakim, on the screens: a white key free between WASD and the
 strike, and the keys lit on the keyboard. So Scout-7 strikes on C4 (B3 free) and Echo-3 on G5 (F5 free). The little
 keyboard is now at the foot of the fight too: each player's keys dim in its colour (the strike in the robot's
 accent), lit while held. The FM-1's keys have no lights, so the screen is where they light. The lives moved into the
@@ -821,7 +821,7 @@ Later, if wanted: more projects in the other blobs and slots (SAVE and a key, sa
 
 ## D44. The page: hear it, install it from the browser (2026-11-08)
 
-The product owner: a page as elaborate as VaveHero's, FM-1 Clock's and Star Distroyer's, and where the README or the
+Joakim: a page as elaborate as VaveHero's, FM-1 Clock's and Star Distroyer's, and where the README or the
 page links to the original, the link goes to it on jhf.no (`https://jhf.no/skurky/roboseq.html`, byte for byte
 `reference/roboseq.html`), not to the file in the repository.
 
@@ -835,7 +835,7 @@ page links to the original, the link goes to it on jhf.no (`https://jhf.no/skurk
   AAC, each with its spectrum as its seek bar (Star Distroyer's player).
 - **The pictures** are the firmware's own: its screens (`make screens`), the film, the README's art drawn by its code
   (`assets/readme/`), the link preview (`web/make_og.py`).
-- **RoboSeq to play** (2026-11-09, the product owner: let people try it on the page, not a picture of the emulator, in
+- **RoboSeq to play** (2026-11-09, Joakim: let people try it on the page, not a picture of the emulator, in
   a more stylish FM-1): the firmware's own code compiled to WebAssembly (`web/app/build.sh`, clang and wasm-ld, no C
   library) on `web/app/web_host.c`, an FM-1 for the page after FM-1 Clock's, in the audio thread
   (`web/app/worklet.js`): its sound is its time base, a pass of the main loop for each millisecond of it. For that
@@ -852,7 +852,7 @@ render of it 0.48 % (its peak 1.64): the clipping is the HTML's, as D9-D14 port 
 
 ## D45. The controls as they were played: the knobs, the swap, the rolls, the loop (2026-11-10)
 
-The product owner played the page and found four things wrong: they could not roll or swap the robots'
+Joakim played the page and found four things wrong: they could not roll or swap the robots'
 sequencers, the global settings changed by themselves, and the loop locked itself to its steps so that changes did
 not work. Asked, they chose each of the answers below. `tests/roboseq/ctl_test.c` (with P4, in `make test`) holds
 each one on the app's own passes and keys; each failed before its fix.
@@ -879,7 +879,7 @@ stays as it is.
 
 ## D46. The page names what the keys and knobs do, page by page (2026-11-16)
 
-The product owner: so much is on the keys that they could not tell what was what. The FM-1's keys have no lights, and
+Joakim: so much is on the keys that they could not tell what was what. The FM-1's keys have no lights, and
 on most pages the screen shows the steps or the board, not the keys (C4 covers the builders and the battle). On the
 page every key can say it: the browser build tells the page which page RoboSeq is on and in what mode
 (`web_app_state` in roboseq.c, `DINGHY_WEB` only: the FM-1 and the host are unchanged): the page, REC and ARP, what
@@ -889,7 +889,7 @@ in that colour too; the whole text on hover, with the computer's key), each knob
 the page in a sentence over the keys. The names follow CONTROLS.md, page by page: HOME, SEQ, GLO, SCL and Seq 2, LFO,
 FX, the boards and the builder, the battle, and the lead under REC and ARP.
 
-**D46 on the FM-1 itself (the same day).** The product owner: and on a real FM-1. Asked, they chose both of two ways
+**D46 on the FM-1 itself (the same day).** Joakim: and on a real FM-1. Asked, they chose both of two ways
 (`firmware/src/rs_keyhelp.c`):
 - **The key map.** While a page's own button is held 400 ms (HOME on HOME, SEQ on SEQ, SEL on Voice Mod or Seq 2,
   ENV on the boards or the builder ...), the screen shows the page's keys: the 27 in colours (the little keyboard of
@@ -905,7 +905,7 @@ page's button; the names of D5 on SEQ, C4 and F#5 on HOME, F3 on GLO.
 
 ## D47. The free knobs: PRESETS the board, ALGORITHM the chords, K2 and K3 back through the rolls (2026-11-18)
 
-The product owner, with RoboSeq running on a real FM-1: what more makes it nicer to play, now that HOME has knobs
+Joakim, with RoboSeq running on a real FM-1: what more makes it nicer to play, now that HOME has knobs
 free? PRESETS could change the board, the boards over the page as on ENV while the knob turns. The important thing:
 nothing may get cluttered anywhere. Asked, they chose three of four: PRESETS the board, ALGORITHM the chords, and K2
 and K3 back through the rolls (not K4 the tempo on HOME). All three show only while they are used, and no page got a
@@ -936,7 +936,7 @@ D31's `FM-1_965` was free on the Firmware Hub on 2026-11-06. On 2026-11-17 the h
 Lauría) as `FM-1_965`, so RoboSeq would share its number, and the hub could not tell which of the two an FM-1 runs.
 From the hub's catalog.json of 2026-12-06 the free numbers of the form `FM-1_9NN` (the one the hub and the web
 installers resume an interrupted install for), with no longer number starting with them either, were 912, 914,
-919, 931-936, 939, 942, 945, 949, 951, 952, 971, 972, 976, 978 and 979. The product owner chose `FM-1_976`. All
+919, 931-936, 939, 942, 945, 949, 951, 952, 971, 972, 976, 978 and 979. Joakim chose `FM-1_976`. All
 else in D31 stands: one identity for every build, the version only in the text. The SMK-37 packages follow:
 `SMK-37 Pro_976`, `SMK-37 Elite_976`, `MKE-P37_976` (free on the hub's SMK-37 list too). An FM-1 running a RoboSeq
 of `FM-1_965` takes the new one as any other firmware, through its update loader. The project stays where it is, in
@@ -957,7 +957,7 @@ That form is the waiting loader's name over USB, not the package's identity: Din
 (`web/fm1ota.js`, `OUR_LOADER`) and the hub look for that. So the identity need not be `FM-1_9NN`, and the hub
 advises a long number of one's own.
 
-The product owner chose `FM-1_7626737`: "ROBOSEQ" on a phone keypad (R 7, O 6, B 2, O 6, S 7, E 3, Q 7), free on the
+Joakim chose `FM-1_7626737`: "ROBOSEQ" on a phone keypad (R 7, O 6, B 2, O 6, S 7, E 3, Q 7), free on the
 hub, inside no card's range, and no card's number starts with it or it with one. All else in D31 stands: one identity
 for every build, the version only in the text. The SMK-37 packages follow: `SMK-37 Pro_7626737`, `SMK-37
 Elite_7626737` (20 characters, the most a 20-block package holds), `MKE-P37_7626737`. RoboSeq 0.1.2 carries it. As in

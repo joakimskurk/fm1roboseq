@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """RoboSeq's splash (firmware/src/rs_splash.c animates it): the RoboSeq lettering as pixel art, 7 x 11 a letter on a
-grid of 3 px, written out as firmware/src/rs_splash_art.h. After the product owner's draft (2026-11-06): mint
+grid of 3 px, written out as firmware/src/rs_splash_art.h. After Joakim's draft (2026-11-06): mint
 letters, lit on top, an outline. A preview of the lettering at 4x in build/art/logo.png.
 
   python3 tools/art/splash.py [--check]"""

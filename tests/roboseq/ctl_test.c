@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* The controls, as the product owner played them and found them wrong (2026-11-10, D45): each a check on the app's
+/* The controls, as Joakim played them and found them wrong (2026-11-10, D45): each a check on the app's
  * own passes and keys, after tests/roboseq/p4_test.c (included at its end, built into roboseq.c with -DRS_P4_TEST):
  *
  *   knobs    a knob a page does not read is let go, not kept for the next page (K3 on HOME was GLO's loop later)
@@ -10,7 +10,7 @@
  *            one made shorter stays (the HTML only cuts: a loop of 8 once left the programs at 8)
  *   quick    PRESETS the board and ALGORITHM the chords on every page but the battle, at once or queued (D47)
  *   keys     the key map while a page's own button is held 400 ms (off when let go, not on a short press), and
- *            a key's name in the header after a press (D46: the product owner could not tell what was what)
+ *            a key's name in the header after a press (D46: Joakim could not tell what was what)
  *
  * Exits through p4_main: 0 when all hold. */
 

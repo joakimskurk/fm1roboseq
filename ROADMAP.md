@@ -5,7 +5,7 @@ Built on what SkurkyMello's port learned (docs/roboseq/DECISIONS.md D5).
 
 ## Playability (P1-P4): the rules every phase is checked against
 
-The product owner, 2026-11-05: *RoboSeq must have an element of playability, even if it is unorthodox.* On the
+Joakim, 2026-11-05: *RoboSeq must have an element of playability, even if it is unorthodox.* On the
 FM-1 RoboSeq is an instrument to play while it runs, not only a programmer to fill in and listen to.
 
 - **P1. Something to play at every moment.** While the transport runs, the keys always do something musical or
@@ -88,7 +88,7 @@ and the limiter.)
 
 - [x] `tools/tone-ref`: the HTML's own `buildAudio()` in headless Chromium (Brave here) under Tone.Offline, Tone
       14.7.77 as the page loads it: each voice alone, the buses, 8 s of the default scenario (`make reference`)
-- [x] Find out what the chain really does: the cycle mutes the FX bus and the reverb in the HTML; the product owner
+- [x] Find out what the chain really does: the cycle mutes the FX bus and the reverb in the HTML; Joakim
       chose the musical intent: the reverb's return to the master (D9). Tone's same-time restart throws and loses a
       tick: the second note is dropped (D10). Chromium's start phase inside a render quantum: not ported (D11)
 - [x] The C voices (`rs_voice.c`): Tone.Synth (PolyBLEP square, triangle), NoiseSynth (white, brown),
@@ -153,10 +153,10 @@ and the limiter.)
       identity `FM-1_7626737` (D48, D49), the cheat sheet (`web/cheat.html`, on the page), a minute of it played (`make video`:
       docs/video/roboseq.mp4), Dinghy's logo out and the JieLi files' licence in, `fmhub.json` with the player, the
       cheat sheet, the video and the sounds line; CI builds the release package on a tag and the page installs it
-- [x] The first release `roboseq-0.1.fwsc` (a `v*` tag: the product owner's call), a pre-release with the notes in
+- [x] The first release `roboseq-0.1.fwsc` (a `v*` tag: Joakim's call), a pre-release with the notes in
       `docs/releases/0.1.md` and the version on the splash (`v0.1`) (2026-12-06; installed from V16 and back on a real
       FM-1). 0.1.1 the same day: the loader's screen read "ROBOSE", its letters had no Q. 0.1.2 the same day: the
       identity `FM-1_7626737` (D49), as the hub counted 976 as zp12's
 - [ ] On a real FM-1: FIRST_FLASH.md's checklist ticked, then the Hub (it lists a firmware tested on one).
-      2026-11-18: it runs on a real FM-1 and plays as it should, the product owner reports; the checklist's report
+      2026-11-18: it runs on a real FM-1 and plays as it should, Joakim reports; the checklist's report
       for the Hub still to come. Then the submission (thefirmwarehub.com/submit) and its `verify` code in `fmhub.json`
