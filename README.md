@@ -169,7 +169,7 @@ P25Q80 and the UC25HQ80 of units sold since autumn 2026. It starts the screen as
 
 ```sh
 pip3 install mido python-rtmidi
-python3 tools/fm1_install.py roboseq-0.1.fwsc
+python3 tools/fm1_install.py roboseq-0.1.1.fwsc
 python3 tools/fm1_install.py --info        # what the FM-1 runs now
 ```
 

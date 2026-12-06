@@ -152,8 +152,9 @@ and the limiter.)
       identity `FM-1_976` (D48), the cheat sheet (`web/cheat.html`, on the page), a minute of it played (`make video`:
       docs/video/roboseq.mp4), Dinghy's logo out and the JieLi files' licence in, `fmhub.json` with the player, the
       cheat sheet, the video and the sounds line; CI builds the release package on a tag and the page installs it
-- [ ] The first release `roboseq-0.1.fwsc` (a `v*` tag: the product owner's call), a pre-release with the notes in
-      `docs/releases/0.1.md` and the version on the splash (`v0.1`)
+- [x] The first release `roboseq-0.1.fwsc` (a `v*` tag: the product owner's call), a pre-release with the notes in
+      `docs/releases/0.1.md` and the version on the splash (`v0.1`) (2026-12-06; installed from V16 and back on a real
+      FM-1). 0.1.1 the same day: the loader's screen read "ROBOSE", its letters had no Q
 - [ ] On a real FM-1: FIRST_FLASH.md's checklist ticked, then the Hub (it lists a firmware tested on one).
       2026-11-18: it runs on a real FM-1 and plays as it should, the product owner reports; the checklist's report
       for the Hub still to come. Then the submission (thefirmwarehub.com/submit) and its `verify` code in `fmhub.json`

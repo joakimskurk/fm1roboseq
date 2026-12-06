@@ -33,12 +33,12 @@ you start:
 - An FM-1 on M-VAVE's V15 or V16, or on any firmware with the FM-1 update loader (all Hub firmwares have it).
 - A USB cable and a computer with Python 3, or Chrome / Edge for the Hub.
 - `tools/fm1_install.py` from this repository (a clone, or the file alone).
-- The package: `roboseq-0.1.fwsc` from the [release](https://github.com/joakimskurk/fm1roboseq/releases) (or the
+- The package: `roboseq-0.1.1.fwsc` from the [release](https://github.com/joakimskurk/fm1roboseq/releases) (or the
   newest one's), and `SHA256SUMS` beside it. Check it: the number has to be the one in `SHA256SUMS`, and in the
   release notes.
 
 ```sh
-shasum -a 256 roboseq-0.1.fwsc
+shasum -a 256 roboseq-0.1.1.fwsc
 ```
 
 ## Install
@@ -46,7 +46,7 @@ shasum -a 256 roboseq-0.1.fwsc
 ```sh
 pip3 install mido python-rtmidi
 python3 tools/fm1_install.py --info               # what the FM-1 runs now: write it down
-python3 tools/fm1_install.py roboseq-0.1.fwsc      # the install, about a minute
+python3 tools/fm1_install.py roboseq-0.1.1.fwsc   # the install, about a minute
 python3 tools/fm1_install.py --info               # now: FM-1_976, RoboSeq
 ```
 
@@ -57,11 +57,11 @@ The tool asks before it writes, and checks after the restart that the FM-1 runs 
 Tick what works, and note what doesn't: what you did, what you saw or heard, what you expected.
 
 **Boot and sound**
-- [ ] The splash: the two robots walk in, meet under a heart, the name, the version in the corner (`v0.1`). Any
+- [ ] The splash: the two robots walk in, meet under a heart, the name, the version in the corner (`v0.1.1`). Any
       key skips it.
 - [ ] The screen's colours are full: mint letters, a red Scout-7, an orange Echo-3, yellow gears, nothing washed
       out or missing its reds. (The newer FM-1s, with the FM-1/M-VAVE logo under the screen, need the screen start
-      from Dinghy 0.6.1 that RoboSeq 0.1 has.)
+      from Dinghy 0.6.1 that RoboSeq 0.1 and later have.)
 - [ ] HOME: the board, the programs down its sides. PLAY starts it: music, and PLAY flashes on the beat.
 - [ ] Every output the FM-1 has plays, and USB audio on a computer. MASTER is the volume.
 - [ ] No clicks, crackle or dropouts while it plays, for five minutes at least, with the default song and on MAZE
@@ -89,7 +89,7 @@ Tick what works, and note what doesn't: what you did, what you saw or heard, wha
 **Leaving and coming back** (the Hub lists a firmware only when both work)
 - [ ] From RoboSeq, install another firmware (the Hub, or the tool). It installs and runs.
 - [ ] From that firmware, install RoboSeq again. It installs and runs, and your saved tempo is still there.
-- [ ] If an earlier RoboSeq build was on it (it called itself `FM-1_965`): installing 0.1 over it works, and the
+- [ ] If an earlier RoboSeq build was on it (it called itself `FM-1_965`): installing 0.1.1 over it works, and the
       project you had is still there (D48).
 
 ## What to send back
