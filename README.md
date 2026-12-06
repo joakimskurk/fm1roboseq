@@ -17,7 +17,9 @@ and [SkurkyMello](https://github.com/joakimskurk/fm1mello).
 > a report from another unit helps. The plan is in [ROADMAP.md](ROADMAP.md).
 
 <p align="center">
-  <a href="https://joakimskurk.github.io/fm1roboseq/"><b>The page: hear it, and install it from the browser →</b></a>
+  <a href="https://joakimskurk.github.io/fm1roboseq/"><b>The page: hear it, and install it from the browser →</b></a><br>
+  <a href="https://joakimskurk.github.io/fm1roboseq/cheat.html">The cheat sheet</a> ·
+  <a href="https://joakimskurk.github.io/fm1roboseq/#hear">a minute of it played (video)</a>
 </p>
 
 <p align="center"><img src="docs/screens/roboseq.gif" width="360" alt="The splash: the letters drop in, the two robots walk in from the sides and meet under a beating heart. Then HOME, the board playing: the robots walk their programs over belts, zap rails and rotators, the tiles light as they set them off, the steps they play framed down the board's sides"></p>
@@ -143,7 +145,7 @@ engines.
 
 **Or run the package** in [fm1-emu](https://joakimeriksson.github.io/fm1-emu/), which runs the FM-1's own packages
 in a browser:
-1. Download the firmware from [the page](https://joakimskurk.github.io/fm1roboseq/#install) (the latest build of `main`),
+1. Download the firmware from [the page](https://joakimskurk.github.io/fm1roboseq/#install) (the newest release),
    `roboseq-X.Y.fwsc` from the [releases](https://github.com/joakimskurk/fm1roboseq/releases), or `packages` from a
    build under *Actions* on GitHub (`roboseq.fwsc` is in it).
 2. Open [fm1-emu](https://joakimeriksson.github.io/fm1-emu/), click **Open .fwsc…** (or drop the file on the synth)
@@ -155,14 +157,15 @@ Your first five minutes are below.
 ## Install
 
 **From the browser:** [the page](https://joakimskurk.github.io/fm1roboseq/#install), in Chrome or Edge on a computer,
-with the FM-1 on a USB data cable. It installs the latest build of `main`, the one its tests passed, and checks its
-SHA-256 first.
+with the FM-1 on a USB data cable. It installs the newest release, the one tried on an FM-1 (until the first, the
+latest build of `main`, the one its tests passed), and checks its SHA-256 first.
 
 **With the tool:** the package is `roboseq-X.Y.fwsc` from the [releases](https://github.com/joakimskurk/fm1roboseq/releases), with its
 SHA-256 in `SHA256SUMS` beside it, or `build/roboseq.fwsc` when you build it yourself (`make fw`). Its version is in
 the splash's corner (`v0.0`: not a release). Install it on an FM-1 running M-VAVE's official V15 or V16 (or another
 firmware with the FM-1 update loader), over USB-MIDI. RoboSeq works with both flash chips FM-1s carry: the Puya
-P25Q80 and the UC25HQ80 of units sold since autumn 2026.
+P25Q80 and the UC25HQ80 of units sold since autumn 2026. It starts the screen as M-VAVE's own firmware does (Dinghy
+0.6.1's start), so the newer units, with the FM-1/M-VAVE logo under the screen, show it in full colour too.
 
 ```sh
 pip3 install mido python-rtmidi
@@ -516,6 +519,7 @@ make fw         # build/roboseq.fwsc (JieLi toolchain and AC79 SDK: docs/DINGHY_
 make emu        # the package in fm1-emu, headless and strict: the model, the audio load, build/emu/panel.png
 make check      # the package and Dinghy's platform tests, as CI runs them
 make screens    # this README's screens, drawn by the firmware (docs/screens)
+make video      # a minute of it played, for the page and the Hub: docs/video/roboseq.mp4
 make song       # the default song played on the computer: build/host/song.wav
 make lead       # a solo with the lead over it: build/host/lead.wav
 ```
@@ -523,7 +527,7 @@ make lead       # a solo with the lead over it: build/host/lead.wav
 On macOS `make test` and the host builds run in a small Docker image (`make image`), because Dinghy's host mode needs
 Linux's sections. `make reference` re-renders the browser original's sound (node and a Chromium). The panel picture
 above is `make emu`'s; the film at the top is the app itself on the computer (`make screens`, from
-`tests/roboseq/gif.txt`). The robots, the tiles, the moves and the strips between the parts (`assets/readme/`) are
+`tests/roboseq/gif.txt`), and so is the video (`make video`, from `tools/video/take.txt`). The robots, the tiles, the moves and the strips between the parts (`assets/readme/`) are
 drawn by the firmware's own code too (`make screens`, from `tests/roboseq/art.c`). `make site` makes
 [the page](https://joakimskurk.github.io/fm1roboseq/) as CI publishes it (`web/`): the demos the app plays on the
 host, the installer, and RoboSeq to play in the browser (`web/app/`: the firmware's own code compiled to WebAssembly
@@ -541,7 +545,8 @@ on `web/app/web_host.c`, as FM-1 Clock's page does it).
   (`tests/roboseq/p4_test.c`).
 
 GitHub Actions builds the `.fwsc` on every push and runs the tests (`.github/workflows/build.yml`, through
-zvenson/fm1-build). On `main` it then publishes the page with that package. A tag `vX.Y` publishes
+zvenson/fm1-build, which the Firmware Hub trusts: "Built from source on GitHub"). On `main` it then publishes the
+page, which installs the newest release (until there is one, that package). A tag `vX.Y` publishes
 `roboseq-X.Y.fwsc` as a release, with `SHA256SUMS` and a build attestation.
 
 ## Where things are
@@ -555,9 +560,11 @@ zvenson/fm1-build). On `main` it then publishes the page with that package. A ta
 | [FIRST_FLASH.md](FIRST_FLASH.md) | The first install on a real FM-1: a checklist, and the way back |
 | [docs/releases/](docs/releases/) | The release notes |
 | [fmhub.json](fmhub.json), [docs/card.png](docs/card.png) | The Firmware Hub's card |
+| [web/cheat.html](web/cheat.html) | The cheat sheet, two A4 pages ([on the page](https://joakimskurk.github.io/fm1roboseq/cheat.html)) |
+| [docs/video/](docs/video/) | A minute of it played (`make video`, `tools/video/`) |
 | [reference/](reference/) | The browser original and its SHA-256 (to play: [jhf.no](https://jhf.no/skurky/roboseq.html)) |
 | [web/](web/) | The page: RoboSeq to play in the browser (`web/app/`), its installer (Web MIDI, SLOOP's), the demos, the link preview (`make site`) |
-| [firmware/](firmware/) | The firmware: Dinghy 0.4 and the app, `src/roboseq.c` and its `rs_*.c` |
+| [firmware/](firmware/) | The firmware: Dinghy 0.4 (the screen's start from 0.6.1) and the app, `src/roboseq.c` and its `rs_*.c` |
 | [PLATFORM.md](PLATFORM.md) | The Dinghy commit, and what differs from it |
 | [tests/roboseq/](tests/roboseq/) | The host tests: the game, the score, the sound, the pages, the playability rules |
 | `tools/trace/`, `tools/tone-ref/` | How the score and the sound are checked against the original |
@@ -568,6 +575,7 @@ zvenson/fm1-build). On `main` it then publishes the page with that package. A ta
 
 GPL-3.0-only, as Dinghy ([LICENSE](LICENSE); [LICENSING.md](LICENSING.md) says who made what). It is built on
 [Dinghy](https://github.com/zvenson/dinghy) 0.4 by zvenson and, under that, the Felucca / SLOOP platform. The
-Terminus font is licensed under SIL OFL 1.1 ([assets/fonts/Terminus-LICENSE.txt](assets/fonts/Terminus-LICENSE.txt)).
+Terminus font is licensed under SIL OFL 1.1 ([assets/fonts/Terminus-LICENSE.txt](assets/fonts/Terminus-LICENSE.txt)), and
+the three JieLi SDK files the package carries under Apache-2.0 ([LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)).
 The panel picture is drawn by [fm1-emu](https://github.com/joakimeriksson/fm1-emu). This is a fan project and not an
 official M-VAVE product.

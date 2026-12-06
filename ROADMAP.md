@@ -148,8 +148,12 @@ and the limiter.)
 - [x] The page (D44): joakimskurk.github.io/fm1roboseq, published by CI from `main`: the demos the app plays, the
       installer in the browser (SLOOP's), the robots, the controls, the battle; the original linked on jhf.no
       (`make site`) (2026-11-08); RoboSeq to play on the page, the firmware compiled to WebAssembly (2026-11-09)
+- [x] Ready for the Firmware Hub (2026-12-06): Dinghy 0.6.1's screen start for the newer FM-1s (PLATFORM.md), the
+      identity `FM-1_976` (D48), the cheat sheet (`web/cheat.html`, on the page), a minute of it played (`make video`:
+      docs/video/roboseq.mp4), Dinghy's logo out and the JieLi files' licence in, `fmhub.json` with the player, the
+      cheat sheet, the video and the sounds line; CI builds the release package on a tag and the page installs it
 - [ ] The first release `roboseq-0.1.fwsc` (a `v*` tag: the product owner's call), a pre-release with the notes in
       `docs/releases/0.1.md` and the version on the splash (`v0.1`)
 - [ ] On a real FM-1: FIRST_FLASH.md's checklist ticked, then the Hub (it lists a firmware tested on one).
       2026-11-18: it runs on a real FM-1 and plays as it should, the product owner reports; the checklist's report
-      for the Hub still to come
+      for the Hub still to come. Then the submission (thefirmwarehub.com/submit) and its `verify` code in `fmhub.json`
