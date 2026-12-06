@@ -2,3 +2,6 @@ build/
 __pycache__/
 .DS_Store
 node_modules/
+# the coding agent's notes for this project: kept locally, not published
+CLAUDE.md
+.claude/

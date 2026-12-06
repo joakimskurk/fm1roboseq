@@ -28,7 +28,7 @@ music.
 - [x] Dinghy 0.4 imported unchanged (`22acb91`), then RoboSeq's name and identity: `roboseq.c`, `ROBOSEQ`,
       `FM-1_960` (now `FM-1_7626737`: D31, D48, D49), store magic `RSEQ`, the loader's screen in RoboSeq mint
 - [x] `reference/roboseq.html` as the reference (SHA-256 in reference/README.md), the April handoff beside it
-- [x] CLAUDE.md, README.md, PLATFORM.md, DECISIONS.md, this roadmap
+- [x] README.md, PLATFORM.md, DECISIONS.md, this roadmap
 - [x] Makefile (`make test`, `make host`, `make fw`), CI on every push (zvenson/fm1-build, like SkurkyMello)
 - [x] The first CI run green (2026-11-05, `6b78aa4`; its package byte-identical to `make fw`), and that `.fwsc`
       (still Dinghy's sine) boots in fm1-emu 0.4.0 under FM1_STRICT: ROBOSEQ on the screen, a key plays (`make emu`)

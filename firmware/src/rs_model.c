@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* RoboSeq's game (rs_model.h): reference/roboseq.html's advanceSequence() and what it calls, in its order. Each
- * function names the HTML function it follows; where the HTML has a quirk, this keeps it (the HTML wins,
- * CLAUDE.md), and says so. */
+ * function names the HTML function it follows; where the HTML has a quirk, this keeps it (the HTML wins, unless
+ * DECISIONS.md says otherwise), and says so. */
 #include "rs_model.h"
 #include "rs_voice.h"
 
