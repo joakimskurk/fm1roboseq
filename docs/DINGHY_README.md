@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Dinghy"></p>
-
 # Dinghy
 
 **The smallest firmware for the M-VAVE FM-1 to build your own on.**
@@ -19,8 +17,6 @@ firmware/src/*.c, hal/    <- Felucca's platform, as SLOOP / sloopDX / OberVave c
 Dinghy is based on [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita (Hügelton Instruments), with its
 platform as [SLOOP](https://github.com/isod89/sloop-fm1) (isod89) carries it: it keeps that platform and throws away the
 rest. The smallest boat of the family, after the felucca and the sloop.
-
-<p align="center"><img src="docs/screen.png" width="240" alt="Dinghy's screen: the name, the note played, a keyboard with the keys that sound"></p>
 
 > **Status: 0.4.** 0.3 was tested on the FM-1: the install, MIDI in (pitch exact, 4 voices), USB audio at
 > 44.1 / 48 kHz, the keys, the screen, the octave kept in flash, and back to another firmware through the hub.
