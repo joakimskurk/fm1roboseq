@@ -9,6 +9,8 @@
 #   make lead    a solo with the lead over the default song (tests/roboseq/lead.txt): build/host/lead.wav
 #   make screens the README's tour: every page as the firmware draws it, docs/screens/*.png; the Hub's card, docs/card.png; the film,
 #                docs/screens/roboseq.gif (tests/roboseq/gif.txt); the README's art, assets/readme/*.svg (tests/roboseq/art.c)
+#   make video   the Hub's video, a minute of RoboSeq played (tools/video/take.txt) on the host: docs/video/roboseq.mp4
+#                and its poster (numpy; ffmpeg, else a Mac's own encoder: tools/video/encode.swift)
 #   make site    the page as CI publishes it: build/site (web/: the installer, the demos, RoboSeq to play in the
 #                browser; ffmpeg or afconvert, numpy)
 #   make scenes  the board's rarer moments (a clash, love, steering) drawn straight: build/scenes/*.png
@@ -30,10 +32,12 @@ IMG = image
 endif
 
 EMU ?= ../fm1-emu/target/release/fm1-live
+# the version the video's end card names
+VIDEO_VER ?= 0.1
 EMU_MS ?= 8000
 EMU_KEYS ?= 5000:PLAY
 
-.PHONY: test host traces reference parity fw check emu site image clean
+.PHONY: test host traces reference parity fw check emu site video image clean
 test: $(IMG)
 	sh tests/run_roboseq.sh
 	$(RUN) sh tests/run_host.sh
@@ -66,6 +70,12 @@ screens: $(IMG)
 	$(PY) tools/art/gif.py build/gif/f docs/screens/roboseq.gif 12
 	mkdir -p assets/readme              # (the README's art, drawn by the firmware's code: tests/roboseq/art.c)
 	$(RUN) sh -c 'cc -std=c11 -O1 -w -Ifirmware/src -Ifirmware/gen -Ifirmware/hal -o build/readme-art tests/roboseq/art.c && build/readme-art >/dev/null'
+video: $(IMG)    # (the film as make screens' gif: the app itself on the host, its version left out of the splash)
+	rm -rf build/video && mkdir -p build/video docs/video
+	$(RUN) sh -c 'cc -O2 -w -DDINGHY_HOST -DAPP_VER="\"\"" -Ifirmware/hal -Ifirmware/src -Ifirmware/gen -o build/video/roboseq firmware/src/roboseq.c && build/video/roboseq build/video/f tools/video/take.txt 30 >/dev/null'
+	$(PY) tools/video/compose.py tools/video/take.txt build/video/f $(VIDEO_VER) docs/video/roboseq.mp4 docs/video/poster.jpg
+	rm -f docs/video/roboseq.mp4.sb-*    # (a sandbox's copies of the encoder's temporary file, if any)
+	@ls -l docs/video
 probe:
 	cd tools/tone-ref && npm ci --no-fund --no-audit
 	node tools/tone-ref/probe_mix.mjs && python3 tools/tone-ref/compressor.py
