@@ -14,7 +14,8 @@ complete source under the same licence too.
 | The update loader's screen: `firmware/loader/ldr_screen.c`, `tests/ldr_screen_test.c` | Copyright (C) 2026 zvenson (from OberVave, the Firmware Hub's look); the idea, a loader that draws, its 5 x 7 letters and the order of things from [Skiff](https://github.com/illuminus5/skiff) by illuminus5, GPL-3.0 |
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | The wiring `platform.c`, the host mode `tests/`, the docs in `docs/` | zvenson |
-| RoboSeq: the app `firmware/src/roboseq.c` (from Dinghy's `dinghy.c` by zvenson), `reference/roboseq.html`, `docs/roboseq/`, the project docs | Copyright (C) 2026 Joakim (joakimskurk) |
+| RoboSeq: the app `firmware/src/roboseq.c` (from Dinghy's `dinghy.c` by zvenson) and its `rs_*` files, `reference/roboseq.html`, `tests/roboseq/`, `tests/run_roboseq.sh`, `tests/parity/`, `tests/golden/`, `tools/art/`, `tools/trace/`, `tools/tone-ref/` (but `compressor.py`, a model of Chromium's compressor), `tools/video/`, `tools/emu_selfcheck.py`, `tools/docker/`, RoboSeq in the browser `web/app/`, the page `web/index.html` and its cheat sheet `web/cheat.html` with their tools `web/make_site.py`, `web/make_og.py`, `web/render_demos.sh` (the installer's `web/fm1pkg.js` and `fm1ota.js` are SLOOP's, Leo Kuroshita's, unchanged), the `Makefile`, the CI `.github/workflows/build.yml` (in place of Dinghy's `release.yml`), RoboSeq's logo, `docs/roboseq/`, `docs/releases/`, the project docs | Copyright (C) 2026 Joakim (joakimskurk) |
+| The changes to Dinghy's own files, listed in `PLATFORM.md`: each of those files says so at its top ("Changed for RoboSeq") | Copyright (C) 2026 Joakim (joakimskurk) |
 
 ## Third-party material
 
