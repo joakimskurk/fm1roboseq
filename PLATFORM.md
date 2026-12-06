@@ -9,6 +9,13 @@ RoboSeq runs on **Dinghy 0.4**, imported as source (the first commit of this rep
   `tests/roboseq/flash_id_test.c` holds it
 - that is all of **Dinghy 0.5**'s code (2026-11-07, checked 2026-11-10): its other changes are its README and its
   `release.yml`, which RoboSeq does not use (`build.yml`, zvenson/fm1-build)
+- and **Dinghy 0.6.1**'s platform (`db6625d`, 2026-11-27; taken 2026-12-06): `firmware/src/lcd.c` starts the screen
+  with M-VAVE's own ST7789V values in M-VAVE's order (porch, gate, VCOM, the supplies, 60 Hz, both gammas, one data
+  line, full brightness), so the newer FM-1s (the FM-1/M-VAVE logo under the screen) are no longer washed out,
+  without reds, or blank; the update loader takes the same file (`firmware/loader/loader.c`). 0.6's hooks come with
+  it, off unless an app defines them: `LCD_MIRROR` (lcd.c) and `MIDI_RT_HOOK` (`midi_uart.c`, `usb.c`,
+  `tests/host.c`). These four files now equal 0.6.1's. The rest of 0.6 is its own app's kit (`dinghy.c`,
+  `kit_*.h`, `screen_mirror/`: MIDI clock, FM-1 Mirror, backup over SysEx), which RoboSeq does not use
 - Dinghy's docs stay in `docs/` (`API.md`, `RULES.md`, `MAKE-IT-YOURS.md`, `SMK37.md`); its README is
   `docs/DINGHY_README.md` (the toolchain, the SDK, the host mode)
 
@@ -29,7 +36,7 @@ Kept small, so a later Dinghy can be merged by diffing these files.
 | `firmware/src/platform.c` | with `DINGHY_WEB` (and `DINGHY_HOST`) it includes `web/app/web_host.c` in place of `tests/host.c`: RoboSeq in the browser (D44), the same three lines as FM-1 Clock's |
 
 Nothing else in `firmware/hal/`, `firmware/loader/`, `firmware/app.ld`, `platform.c` or `tests/host.c` is changed but
-upstream's own `f77bf032` above.
+upstream's own `f77bf032` and 0.6.1's four files above.
 
 ## Updating Dinghy
 
