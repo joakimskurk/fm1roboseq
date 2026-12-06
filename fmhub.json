@@ -9,5 +9,6 @@
   "video": "https://raw.githubusercontent.com/joakimskurk/fm1roboseq/HEAD/docs/video/roboseq.mp4",
   "image": "docs/card.png",
   "color": "#8FFFD1",
-  "sounds": "own: all synthesised in code; the test WAVs are renders of RoboSeq's own browser version"
+  "sounds": "own: all synthesised in code; the test WAVs are renders of RoboSeq's own browser version",
+  "verify": "hub-fe8fa1cd"
 }
