@@ -5,6 +5,7 @@ the firmware, the demos.
 
   index.html                 web/index.html with fm1pkg.js and fm1ota.js (SLOOP's, unchanged) and the metadata
                              inlined: the installer (Web MIDI, Chrome or Edge), the demos, the robots, the controls
+  cheat.html                 web/cheat.html, the cheat sheet on two A4 pages (fmhub.json's "cheat")
   firmware/roboseq-VER.fwsc  the package the page installs (its SHA-256 in the page: a damaged download is never
                              offered)
   audio/                     BAND and ORIGINAL (web/render_demos.sh: the app itself on the host, as the FM-1 sends its
@@ -158,6 +159,11 @@ def main(pkg, version, out):
             raise SystemExit(f"web/index.html must hold {mark} once")
     html = html.replace("/*LIB*/", lib).replace("/*META*/", meta).replace("/*DEMOS*/", json.dumps(demos))
     (out / "index.html").write_text(html, encoding="utf-8")
+    cheat = (HERE / "cheat.html").read_text(encoding="utf-8")   # the cheat sheet (fmhub.json's "cheat"), as it is
+    for ref in sorted(set(re.findall(r'(?:src|href)="((?:screens|art|app)/[^"]+)"', cheat))):
+        if not (out / ref).exists():
+            raise SystemExit(f"web/cheat.html: {ref} is not on the site")
+    (out / "cheat.html").write_text(cheat, encoding="utf-8")
     (out / ".nojekyll").write_text("")
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"site: {out}: index.html ({len(html)} B), firmware/{name} ({len(raw)} B, {product}), "
