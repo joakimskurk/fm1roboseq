@@ -515,7 +515,7 @@ Every control, page by page, and the rules they keep: **[docs/roboseq/CONTROLS.m
 
 ```sh
 make test       # the model against the HTML, the sound against its renders, the app on this computer
-make fw         # build/roboseq.fwsc (JieLi toolchain and AC79 SDK: docs/DINGHY_README.md)
+make fw         # build/roboseq.fwsc (JieLi toolchain and AC79 SDK: docs/dinghy/README.md)
 make emu        # the package in fm1-emu, headless and strict: the model, the audio load, build/emu/panel.png
 make check      # the package and Dinghy's platform tests, as CI runs them
 make screens    # this README's screens, drawn by the firmware (docs/screens)

@@ -6,9 +6,9 @@
   tools/build.py [--release X.Y[-suffix]] [--board fm1|smk37] [--model pro|elite|mke]
 
 Outputs in build/: roboseq.bin (app), loader/ota.bin (update loader),
-roboseq.fwsc (package). See docs/DINGHY_README.md for the toolchain and the SDK.
+roboseq.fwsc (package). See docs/dinghy/README.md for the toolchain and the SDK.
 
---board smk37 (or BOARD=smk37) builds for the M-Vave SMK-37 (docs/SMK37.md): -DBOARD_SMK37=1 for the app and the
+--board smk37 (or BOARD=smk37) builds for the M-Vave SMK-37 (docs/dinghy/SMK37.md): -DBOARD_SMK37=1 for the app and the
 loader, identity SMK-37 Pro_7626737 (every build, as the FM-1's FM-1_7626737: D31, D49), the SMK flash layout (fm1pkg_make.py, app slot
 0x97400), the package build/roboseq-smk37.fwsc. --model elite / mke (or MODEL=) with smk37: the same build under the
 SMK-37 Elite's or the MKE-P37's model name (identity, loader and update record; -DSMK_MODEL), so M-Vave's updater

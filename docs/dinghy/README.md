@@ -1,3 +1,7 @@
+> **This is Dinghy's own README**, kept as the guide to the platform RoboSeq is built on: the toolchain, the SDK,
+> the host mode. Its status and file names are Dinghy's (`dinghy.c` is RoboSeq's `roboseq.c` here). RoboSeq's README
+> is [the one at the top](../../README.md); what RoboSeq changes in Dinghy is in [PLATFORM.md](../../PLATFORM.md).
+
 # Dinghy
 
 **The smallest firmware for the M-VAVE FM-1 to build your own on.**
@@ -35,7 +39,7 @@ rest. The smallest boat of the family, after the felucca and the sloop.
 | **Screen** | 240 x 240, text in two sizes, rectangles, lines, pixels. |
 | **Storage** | `settings_*` (4 KB), 8 blobs of 4 KB (`blob_*`), 8 slots of 16 KB (`slot_*`), each with a CRC, in places no other part of the flash is in reach of. |
 | **Never waits for the screen** | `LCD_IDLE`: your app reads MIDI and the keys while the screen's DMA runs, so a chord never stumbles over a redraw. |
-| **The SMK-37 too** | `./build.sh --board smk37` (Pro, Elite, MKE-P37): the same app on M-Vave's 37-key keyboard, with velocity, outer keys, 16 coloured pads, faders and wheels. [docs/SMK37.md](docs/SMK37.md) |
+| **The SMK-37 too** | `./build.sh --board smk37` (Pro, Elite, MKE-P37): the same app on M-Vave's 37-key keyboard, with velocity, outer keys, 16 coloured pads, faders and wheels. [SMK37.md](SMK37.md) |
 | **An update screen** | The update loader draws your name in your colour, a progress bar and what to do, also after an install was cut off (FM-1). |
 | **A crash screen** | A fault shows where it happened (the PC), then the FM-1 restarts. |
 | **Host mode** | The same `dinghy.c` on your computer: the screen as an image, the sound as a WAV, scripted keys, knobs, MIDI (USB and TRS, a clock), SMK-37 pads and wheels. No FM-1 needed to try an idea. |
@@ -77,7 +81,7 @@ tried here first, in seconds.
 
 ### 4. Your first change
 
-Open [firmware/src/dinghy.c](firmware/src/dinghy.c) (~200 lines). The sound is `app_audio()`: it gets an empty
+Open [firmware/src/dinghy.c](../../firmware/src/roboseq.c) (~200 lines). The sound is `app_audio()`: it gets an empty
 buffer of stereo frames and adds to it. Make the sine a square:
 
 ```c
@@ -85,7 +89,7 @@ s = ((int32_t)ph < 0 ? 8000 : -8000) * amp >> 15;     /* instead of s = (sine(ph
 ```
 
 Run `tests/run_host.sh` again and listen to `build/host/dinghy.wav`. The screen is drawn in `app_main()`, the keys
-are read there too: change the text, add a knob ([docs/API.md](docs/API.md) has every call).
+are read there too: change the text, add a knob ([API.md](API.md) has every call).
 
 ### 5. Onto the FM-1
 
@@ -106,28 +110,28 @@ answers the hub's updater like every firmware there. Installing firmware is at y
 - **It won't start at all:** hold **OCT-** while switching on: the USB rescue, no sound, only the updater. Install
   a working build (or another firmware from the hub) from there.
 - **The build refuses:** it checks for a 64-bit division, a call into the chip ROM, too much RAM, a register touched
-  outside `hal/`. [docs/RULES.md](docs/RULES.md) says why each one matters; read it before your first crash.
+  outside `hal/`. [RULES.md](RULES.md) says why each one matters; read it before your first crash.
 
 ### 7. Make it yours, release it, get into the hub
 
 Your name and logo, your own package identity (so the FM-1 and the installers tell your firmware from Dinghy),
 a GitHub release with the `.fwsc`, and how to get listed next to the others in the
-[FM-1 Firmware Hub](https://thefirmwarehub.com): **[docs/MAKE-IT-YOURS.md](docs/MAKE-IT-YOURS.md)**.
+[FM-1 Firmware Hub](https://thefirmwarehub.com): **[MAKE-IT-YOURS.md](MAKE-IT-YOURS.md)**.
 
 ## Where to go next
 
-- **[docs/API.md](docs/API.md)**: everything `platform.c` gives you, with the panel's ids, the screen calls, the
+- **[API.md](API.md)**: everything `platform.c` gives you, with the panel's ids, the screen calls, the
   audio contract, MIDI, storage, the flash map, timing, the SMK-37.
-- **[docs/SMK37.md](docs/SMK37.md)**: building and installing for the M-Vave SMK-37.
-- **[docs/MAKE-IT-YOURS.md](docs/MAKE-IT-YOURS.md)**: turn Dinghy into your firmware: the name, the package
+- **[SMK37.md](SMK37.md)**: building and installing for the M-Vave SMK-37.
+- **[MAKE-IT-YOURS.md](MAKE-IT-YOURS.md)**: turn Dinghy into your firmware: the name, the package
   identity, releases, getting into the FM-1 Firmware Hub.
-- **[docs/RULES.md](docs/RULES.md)**: the chip's rules (no FPU, no libgcc, the audio ISR's budget) and what the build
+- **[RULES.md](RULES.md)**: the chip's rules (no FPU, no libgcc, the audio ISR's budget) and what the build
   checks for you. Read it before your first crash, not after.
 
 ## License
 
 GPL-3.0-only, as Felucca and SLOOP: you may change and share it, and whoever gets your firmware gets its source.
-Details, credits and third-party parts in [LICENSING.md](LICENSING.md).
+Details, credits and third-party parts in [LICENSING.md](../../LICENSING.md).
 
 The platform is Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments, with SLOOP's changes (isod89);
 the SMK-37 layer by M. Geisler (genkigenki); the loader's screen after Skiff (illuminus5). Dinghy (the app, the host

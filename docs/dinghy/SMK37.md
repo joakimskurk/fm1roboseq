@@ -24,7 +24,7 @@ own factory package back, so each name needs its own package. `--release X.Y` wo
 
 On the host: `BOARD=smk37 tests/run_host.sh [script]`. A script line can then also hit a pad (`T pad P V`), move a
 fader (`T fader F V`) or a wheel (`T wheel W RAW`), set the velocity of the keys (`T vel V`) or play an outer key
-(`T xkey K V`); [tests/scripts/smk37.txt](../tests/scripts/smk37.txt) is an example.
+(`T xkey K V`); [tests/scripts/smk37.txt](../../tests/scripts/smk37.txt) is an example.
 
 ## Install
 

@@ -26,7 +26,7 @@ complete source under the same licence too.
 ## The logo
 
 Dinghy's logo, the designburg signet (Copyright (C) designburg, all rights reserved, not under the GPL), marks Dinghy
-itself and is not in this repository, nor in its README kept here (`docs/DINGHY_README.md`); a fork uses its own logo.
+itself and is not in this repository, nor in its README kept here (`docs/dinghy/README.md`); a fork uses its own logo.
 
 RoboSeq's own logo is `assets/roboseq-logo.svg` / `roboseq-logo.png` and `assets/roboseq-icon.png`: the firmware's
 robots and lettering, written by `tools/art/logo.py`, GPL-3.0-only as the rest of RoboSeq.

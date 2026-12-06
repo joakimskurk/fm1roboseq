@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # The model on the chip: rs_boot_check (rs_selfcheck() at boot, firmware/src/roboseq.c) read from fm1-emu's RAM dump,
 # against the same fingerprint computed on this computer (build/test/trace_test); and the audio interrupt's worst
-# block (rs_audio_us_worst), which must stay under half its 5805 us (docs/RULES.md); and how deep the two stacks went
+# block (rs_audio_us_worst), which must stay under half its 5805 us (docs/dinghy/RULES.md); and how deep the two stacks went
 # (build/app.ld's, zeroed at power-on: the untouched bottom is still zero), each under half too.
 #   tools/emu_selfcheck.py build/roboseq.dis build/emu/ram.bin build/test/trace_test
 import re, struct, subprocess, sys

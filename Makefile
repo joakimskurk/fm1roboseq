@@ -1,4 +1,4 @@
-# RoboSeq: the everyday commands. The firmware itself is built by ./build.sh (docs/DINGHY_README.md: the toolchain).
+# RoboSeq: the everyday commands. The firmware itself is built by ./build.sh (docs/dinghy/README.md: the toolchain).
 #   make test    the model against the HTML's traces, then the app on the host (that in Docker on macOS: Dinghy's
 #                host mode needs ELF sections); seconds, no FM-1
 #   make traces  re-make tests/golden/traces from reference/roboseq.html (node)

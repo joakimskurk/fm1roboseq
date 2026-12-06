@@ -16,8 +16,8 @@ RoboSeq runs on **Dinghy 0.4**, imported as source (the first commit of this rep
   it, off unless an app defines them: `LCD_MIRROR` (lcd.c) and `MIDI_RT_HOOK` (`midi_uart.c`, `usb.c`,
   `tests/host.c`). These four files now equal 0.6.1's. The rest of 0.6 is its own app's kit (`dinghy.c`,
   `kit_*.h`, `screen_mirror/`: MIDI clock, FM-1 Mirror, backup over SysEx), which RoboSeq does not use
-- Dinghy's docs stay in `docs/` (`API.md`, `RULES.md`, `MAKE-IT-YOURS.md`, `SMK37.md`); its README is
-  `docs/DINGHY_README.md` (the toolchain, the SDK, the host mode)
+- Dinghy's docs are in `docs/dinghy/` (`API.md`, `RULES.md`, `MAKE-IT-YOURS.md`, `SMK37.md`), with its README as
+  `docs/dinghy/README.md` (the toolchain, the SDK, the host mode), a note at its top saying whose it is
 
 ## What differs from upstream
 
@@ -32,7 +32,8 @@ Kept small, so a later Dinghy can be merged by diffing these files.
 | `tests/run_tests.sh` | `roboseq.*` names; the SMK-37 packages' identities `_7626737`; the loader's screen tested with RoboSeq's own name and colour (`tools/build.py`), so a letter its font lacks fails |
 | `firmware/loader/ldr_screen.c` | a Q in the loader's 5 x 7 letters (at the end of `LDR_CH` and its font): Dinghy's has none, so the loader showed "ROBOSE" (2026-12-06; J and Z are missing upstream too) |
 | `tests/install_test.py` | `roboseq.*` names |
-| `README.md` | moved to `docs/DINGHY_README.md`; RoboSeq's README in its place |
+| `README.md` | moved to `docs/dinghy/README.md`; RoboSeq's README in its place |
+| `docs/*.md` | moved to `docs/dinghy/`, as they are |
 | `assets/logo.svg`, `logo.png`, `docs/screen.png` | removed: Dinghy's logo (designburg's, all rights reserved, not under the GPL) and its screen, both shown only in Dinghy's README; RoboSeq's own logo is `assets/roboseq-logo.*` |
 | `LICENSES/Apache-2.0.txt` | added: the licence of the three JieLi SDK files the package carries (`LICENSING.md`) |
 | `.github/workflows/release.yml` | replaced by `build.yml` (zvenson/fm1-build, as SkurkyMello) |

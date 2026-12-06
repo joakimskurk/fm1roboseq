@@ -44,7 +44,7 @@
  * Built on Dinghy (platform.c: updates, the USB rescue, MIDI, USB audio, keys, knobs, LEDs, the screen, flash).
  * Rules of the road (the chip has no FPU and no libgcc): integers only, no float, no 64-bit division.
  * tests/host.c runs this file on a computer: the screen as a PNG, the sound as a WAV.
- * What platform.c offers: docs/API.md. The chip's rules: docs/RULES.md. */
+ * What platform.c offers: docs/dinghy/API.md. The chip's rules: docs/dinghy/RULES.md. */
 #define CV_MAX (240u * 240u)                    /* the board: the whole screen in one canvas (in the pool) */
 #define APP_NAME "ROBOSEQ"                      /* the rescue and the crash screen say this */
 #define STORE_MAGIC 0x51455352u                 /* "RSEQ": RoboSeq's settings and blobs, never another fork's */
