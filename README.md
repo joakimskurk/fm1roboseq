@@ -18,6 +18,7 @@ and [SkurkyMello](https://github.com/joakimskurk/fm1mello).
 
 <p align="center">
   <a href="https://joakimskurk.github.io/fm1roboseq/"><b>The page: hear it, and install it from the browser →</b></a><br>
+  <a href="https://thefirmwarehub.com/firmware/roboseq/">RoboSeq on the FM-1 Firmware Hub</a> ·
   <a href="https://joakimskurk.github.io/fm1roboseq/cheat.html">The cheat sheet</a> ·
   <a href="https://joakimskurk.github.io/fm1roboseq/#hear">a minute of it played (video)</a>
 </p>
@@ -159,6 +160,9 @@ Your first five minutes are below.
 **From the browser:** [the page](https://joakimskurk.github.io/fm1roboseq/#install), in Chrome or Edge on a computer,
 with the FM-1 on a USB data cable. It installs the newest release, the one tried on an FM-1 (until the first, the
 latest build of `main`, the one its tests passed), and checks its SHA-256 first.
+
+**From the Firmware Hub:** [RoboSeq's card on the FM-1 Firmware Hub](https://thefirmwarehub.com/firmware/roboseq/) installs the newest release too, in
+Chrome or Edge. The Hub picks up each new release from GitHub.
 
 **With the tool:** the package is `roboseq-X.Y.fwsc` from the [releases](https://github.com/joakimskurk/fm1roboseq/releases), with its
 SHA-256 in `SHA256SUMS` beside it, or `build/roboseq.fwsc` when you build it yourself (`make fw`). Its version is in
