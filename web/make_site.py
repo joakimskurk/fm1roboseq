@@ -15,6 +15,8 @@ the firmware, the demos.
   screens/                   the pictures: the logo, the film, the screens (make screens), the link preview
                              (web/make_og.py)
   art/                       the README's art (assets/readme: the robots, the tiles, the moves, the strips)
+  video/                     a minute of RoboSeq played (make video: docs/video/roboseq.mp4, fmhub.json's "video") and
+                             its poster
   .nojekyll                  (served as it is)
 
   sh web/render_demos.sh     (first: the demos)
@@ -42,6 +44,7 @@ ROOT = HERE.parent
 BLOCKS, BLK, KEEP = 20, 0x30, 0x2F
 PICTURES = {"assets/roboseq-logo.svg": "logo.svg", "assets/roboseq-icon.png": "icon.png",
             "docs/screens/roboseq.gif": "film.gif", "web/og.png": "og.png"}
+VIDEO = {"docs/video/roboseq.mp4": "roboseq.mp4", "docs/video/poster.jpg": "poster.jpg"}
 APP = {"build/web/roboseq.wasm": "roboseq.wasm", "web/app/worklet.js": "worklet.js", "web/app/play.js": "play.js"}
 SCREENS = ("splash", "home-playing", "home-lead", "seq", "voicemod", "seq2", "drums", "mix", "boards", "builder", "glo",
            "battle", "battle-countdown", "battle-strike", "battle-winner")
@@ -130,13 +133,15 @@ def main(pkg, version, out):
     name = f"roboseq-{re.sub(r'[^A-Za-z0-9.-]', '-', version)}.fwsc"
     if out.exists():
         shutil.rmtree(out)
-    for sub in ("firmware", "screens", "audio", "art", "app"):
+    for sub in ("firmware", "screens", "audio", "art", "app", "video"):
         (out / sub).mkdir(parents=True)
     shutil.copy(pkg, out / "firmware" / name)
     for src, dst in PICTURES.items():
         shutil.copy(ROOT / src, out / "screens" / dst)
     for src, dst in APP.items():
         shutil.copy(ROOT / src, out / "app" / dst)
+    for src, dst in VIDEO.items():
+        shutil.copy(ROOT / src, out / "video" / dst)
     for s in SCREENS:
         shutil.copy(ROOT / "docs" / "screens" / f"{s}.png", out / "screens" / f"{s}.png")
     for p in sorted((ROOT / "assets" / "readme").glob("*.svg")):
@@ -158,6 +163,9 @@ def main(pkg, version, out):
         if html.count(mark) != 1:
             raise SystemExit(f"web/index.html must hold {mark} once")
     html = html.replace("/*LIB*/", lib).replace("/*META*/", meta).replace("/*DEMOS*/", json.dumps(demos))
+    for ref in sorted(set(re.findall(r'(?:src|href|poster)="((?:screens|art|app|video|audio|firmware)/[^"]+)"', html))):
+        if not (out / ref).exists():
+            raise SystemExit(f"web/index.html: {ref} is not on the site")
     (out / "index.html").write_text(html, encoding="utf-8")
     cheat = (HERE / "cheat.html").read_text(encoding="utf-8")   # the cheat sheet (fmhub.json's "cheat"), as it is
     for ref in sorted(set(re.findall(r'(?:src|href)="((?:screens|art|app)/[^"]+)"', cheat))):

@@ -81,6 +81,9 @@
   .hero figure { margin: 0; }
   .hero img { display: block; width: 320px; max-width: 100%; height: auto; image-rendering: pixelated;
               border: 2px solid var(--line); }
+  .film { margin: 0 auto 30px; max-width: 880px; }
+  .film video { display: block; width: 100%; height: auto; background: #000; border: 2px solid var(--line); }
+  .film figcaption { margin: 8px 0 0; text-align: center; color: var(--dim); font-size: 13px; }
   .hero figcaption { margin: 10px 0 0; text-align: center; color: var(--dim); font: 12px var(--mono); letter-spacing: .06em; }
   .lead { font-size: 18px; margin: 0 0 22px; }
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0 0; }
@@ -341,6 +344,13 @@
     <div class="fact"><b>2</b><span>players in battle mode, one robot each</span></div>
   </div>
 
+  <figure class="film">
+    <video controls preload="none" playsinline width="1280" height="720" poster="video/poster.jpg"
+           src="video/roboseq.mp4" aria-label="A minute of RoboSeq played: the robots running their programs, a nudge, new programs rolled and turned back, another board, other chords, a program typed on SEQ, a lead over the robots, and a battle"></video>
+    <figcaption>A minute of RoboSeq played: the firmware's own screen and sound, its code run on a computer, every
+      press and turn scripted. All the controls are on <a href="cheat.html">the cheat sheet</a>.</figcaption>
+  </figure>
+
   <h2 id="hear"><img src="art/tile-pulse.svg" width="36" height="36" alt="">Hear it</h2>
   <p>Here is RoboSeq playing its default song, once in each of its two engines. Nothing is touched: the robots just
     run their programs. The recordings come from the firmware's own code, run on a computer. Click the picture under
@@ -535,8 +545,8 @@
     <figure><img src="screens/drums.png" width="480" height="480" alt="LFO, the drums"><figcaption>LFO · the drums</figcaption></figure>
     <figure><img src="screens/home-lead.png" width="480" height="480" alt="REC, the lead's four faders over the board"><figcaption>REC · the lead</figcaption></figure>
   </div>
-  <p class="small">Every control on every page is listed in
-    <a href="https://github.com/joakimskurk/fm1roboseq/blob/HEAD/docs/roboseq/CONTROLS.md">CONTROLS.md</a>, and
+  <p class="small">Every control on every page is on <a href="cheat.html">the cheat sheet</a> (two A4 pages to print)
+    and in <a href="https://github.com/joakimskurk/fm1roboseq/blob/HEAD/docs/roboseq/CONTROLS.md">CONTROLS.md</a>, and
     <a href="https://github.com/joakimskurk/fm1roboseq#readme">the README</a> has seven lessons that start from the very
     first key press.</p>
 
@@ -569,6 +579,8 @@
       <a href="https://github.com/joakimskurk/fm1roboseq/blob/HEAD/docs/roboseq/DECISIONS.md">the design decisions</a>.</li>
     <li><a id="dl" href="#">Download the firmware file</a> (<code>.fwsc</code>) to install it another way, for
       example with <code>tools/fm1_install.py</code>, or to run it in fm1-emu.</li>
+    <li><a href="cheat.html">The cheat sheet</a>: the panel, the buttons, the keys on HOME and SEQ and every page's
+      keys and knobs, on two A4 pages to print.</li>
     <li><a href="https://github.com/joakimskurk/fm1roboseq/blob/HEAD/FIRST_FLASH.md">The first-install checklist</a>:
       what to check on a real FM-1, and what to report back.</li>
     <li>More FM-1 projects by the same maker: <a href="https://joakimskurk.github.io/fm1vavehero/">VaveHero</a>,
