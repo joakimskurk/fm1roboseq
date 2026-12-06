@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 joakimskurk
+// Copyright (C) 2026 Joakim (joakimskurk)
 // The video's encoder on a Mac without ffmpeg (tools/video/compose.py uses ffmpeg when there is one): raw RGB24 frames
 // on stdin and a WAV into an MP4, H.264 and AAC, the index at the front (it starts at once in a browser).
 //   swiftc -O tools/video/encode.swift -o build/video/encode

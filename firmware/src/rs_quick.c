@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2026 Joakim (joakimskurk) */
 /* Quick controls on the knobs no page had (D47), so nothing new crowds a page: each shows itself only while it turns.
  *   PRESETS    the board, on every page but the battle: the boards over the page as on ENV, the one coming framed
  *              yellow; it comes in as the loop comes round (at once, stopped)

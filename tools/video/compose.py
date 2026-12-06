@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 joakimskurk
+# Copyright (C) 2026 Joakim (joakimskurk)
 """The video's frames and sound (make video): the host's film of tools/video/take.txt, laid out at
 1280 x 720 in the page's colours (the board's teal, mint lines, the robots' red and orange). The FM-1's screen (each
 frame twice its size, pixel for pixel), its knobs turning, its buttons and keys pressed as the take did them and

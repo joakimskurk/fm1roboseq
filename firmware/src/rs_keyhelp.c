@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2026 Joakim (joakimskurk) */
 /* What the keys and knobs do, on the FM-1 itself (D46): its keys have no lights, so the screen says it, two ways.
  *   the key map   while a page's own button is held (HOME on HOME, SEQ on SEQ ...), the screen shows the keys in
  *                 colours, a line a colour saying what those keys do, and the knobs; let go, the page again

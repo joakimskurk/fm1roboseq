@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Joakim (joakimskurk)
 # Every push and pull request: the host tests, Dinghy's platform tests and the real FM-1 package, built and attested
 # by the shared zvenson/fm1-build workflow (JieLi toolchain + AC79 SDK): the Firmware Hub shows "Built from source on
 # GitHub" only for packages it signed. A tag vX.Y also publishes the release: the release package first
